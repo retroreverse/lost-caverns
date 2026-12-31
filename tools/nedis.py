@@ -1,11 +1,12 @@
 """Listing rows (address, length, text, note) for every code segment; Worldgroup 2.00 import names."""
+import os
 import re, sys, subprocess, tempfile
 from pathlib import Path
 sys.dont_write_bytecode = True
 W = Path(__file__).resolve().parent
 REF = W.parent / 'ref/CHRGAME.DLL'
 CODE = range(1, 17)
-KIT = Path.home().joinpath('agent/dedos/research/wg200-patches/toolchain/WG20DLIB')
+KIT = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research/wg200-patches/toolchain/WG20DLIB'
 src = (W.parent / 'ne.py').read_text()
 exec(compile(src, 'ne.py', 'exec'), globals())
 

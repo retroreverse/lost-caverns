@@ -8,7 +8,7 @@ No window, no sound.  Nothing but the batch file runs.
 import os, shutil, subprocess, sys
 from pathlib import Path
 
-RESEARCH = Path.home().joinpath('agent/dedos/research')
+RESEARCH = Path(os.environ.get('RETRO_WORKSPACE', '.')) / 'research'
 KIT = RESEARCH / 'point-patches-fromtag/work/td/build/drive'
 MOUNTS = {'k': KIT / 'BBSV6', 'b': KIT / 'BC31', 'p': KIT / 'RUN286',
           's': RESEARCH / 'wg200-patches/work/base200/src'}
