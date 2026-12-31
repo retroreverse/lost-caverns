@@ -7,10 +7,11 @@
 #include "lc.h"
 
 long racemask=0;                   /* the races and classes shown as chosen in a list */
-long clsmask=0;
+long clsmask=0;  /* Clsmask */
 char racecnt=0;                    /* next one of the list to show */
-char clscnt=0;
+char clscnt=0;  /* Next class to display */
 
+/* Bind the game text variables to their formatting callbacks. */
 void register_textvars(void)
 {
      register_textvar("LC_HP",tv_hp);
@@ -140,27 +141,32 @@ void register_textvars(void)
      register_textvar("LC_SPLPOT",tv_splpot);
 }
 
+/* Format the hit points for message substitution. */
 char *tv_hp(void)
 {
      return(spr("%d",VDA->hp));
 }
 
+/* Format the character class for message substitution. */
 char *tv_class(void)
 {
      return(classes[VDA->class]);
 }
 
+/* Format the character race for message substitution. */
 char *tv_race(void)
 {
      return(races[VDA->race]);
 }
 
+/* Format the class list starting position for message substitution. */
 char *tv_init_class(void)
 {
      clscnt=0;
      return("");
 }
 
+/* Format the class list color for message substitution. */
 char *tv_color_cls(void)
 {
      if (clscnt > 0 && clscnt < 17) {
@@ -180,6 +186,7 @@ char *tv_color_cls(void)
      }
 }
 
+/* Format the next class entry for message substitution. */
 char *tv_list_cls(void)
 {
      if (clscnt > 0 && clscnt < 17) {
@@ -195,12 +202,14 @@ char *tv_list_cls(void)
      return("");
 }
 
+/* Format the race list starting position for message substitution. */
 char *tv_init_race(void)
 {
      racecnt=0;
      return("");
 }
 
+/* Format the race list color for message substitution. */
 char *tv_color_rac(void)
 {
      if (racecnt > 0 && racecnt < 17) {
@@ -220,6 +229,7 @@ char *tv_color_rac(void)
      }
 }
 
+/* Format the next race entry for message substitution. */
 char *tv_list_rac(void)
 {
      if (racecnt > 0 && racecnt < 17) {
@@ -235,21 +245,25 @@ char *tv_list_rac(void)
      return("");
 }
 
+/* Format the class list for message substitution. */
 char *tv_listclass(void)
 {
      return(classes[clscnt]);
 }
 
+/* Format the race list for message substitution. */
 char *tv_listrace(void)
 {
      return(races[racecnt]);
 }
 
+/* Format the current direction for message substitution. */
 char *tv_curdir(void)
 {
      return(dirstg[VDA->dir]);
 }
 
+/* Format the player name for message substitution. */
 char *tv_plyr(void)
 {
      setbtv(plyrbb);
@@ -269,6 +283,7 @@ char *tv_plyr(void)
      }
 }
 
+/* Format the character sex for message substitution. */
 char *tv_sex(void)
 {
      switch (VDA->sex) {
@@ -281,31 +296,37 @@ char *tv_sex(void)
      }
 }
 
+/* Format the height for message substitution. */
 char *tv_height(void)
 {
      return(spr("%d",VDA->height));
 }
 
+/* Format the weight for message substitution. */
 char *tv_weight(void)
 {
      return(spr("%d",VDA->weight));
 }
 
+/* Format the maximum hit points for message substitution. */
 char *tv_maxhp(void)
 {
      return(spr("%d",VDA->maxhp));
 }
 
+/* Format the level for message substitution. */
 char *tv_lvl(void)
 {
      return(spr("%d",VDA->level));
 }
 
+/* Format the experience for message substitution. */
 char *tv_exper(void)
 {
      return(spr("%ld",VDA->exp));
 }
 
+/* Show the item in sack slot is. */
 char *tv_invis(void)
 {
      if (VDA->invis != 0) {
@@ -316,6 +337,7 @@ char *tv_invis(void)
      }
 }
 
+/* Format the poison status for message substitution. */
 char *tv_pois(void)
 {
      if (VDA->flags&P_POISONED) {
@@ -326,134 +348,160 @@ char *tv_pois(void)
      }
 }
 
+/* Format the armor class for message substitution. */
 char *tv_ac(void)
 {
      return(spr("%d",VDA->armor));
 }
 
+/* Format the strength for message substitution. */
 char *tv_str(void)
 {
      return(spr("%d",VDA->str));
 }
 
+/* Format the agility for message substitution. */
 char *tv_agi(void)
 {
      return(spr("%d",VDA->agi));
 }
 
+/* Format the intelligence for message substitution. */
 char *tv_int(void)
 {
      return(spr("%d",VDA->intel));
 }
 
+/* Format the wisdom for message substitution. */
 char *tv_wis(void)
 {
      return(spr("%d",VDA->wis));
 }
 
+/* Format the charisma for message substitution. */
 char *tv_chr(void)
 {
      return(spr("%d",VDA->chr));
 }
 
+/* Format the constitution for message substitution. */
 char *tv_con(void)
 {
      return(spr("%d",VDA->con));
 }
 
+/* Format the energy for message substitution. */
 char *tv_energy(void)
 {
      return(spr("%d",VDA->energy));
 }
 
+/* Format the maximum energy for message substitution. */
 char *tv_maxenergy(void)
 {
      return(spr("%d",VDA->agi*5));
 }
 
+/* Format the gold balance for message substitution. */
 char *tv_gold(void)
 {
      return(spr("%ld",VDA->gold));
 }
 
+/* Format the platinum balance for message substitution. */
 char *tv_platinum(void)
 {
      return(spr("%ld",VDA->platinum));
 }
 
+/* Format the food supply for message substitution. */
 char *tv_food(void)
 {
      return(spr("%ld",VDA->food));
 }
 
+/* Format the weight carried for message substitution. */
 char *tv_encum(void)
 {
      return(spr("%d",weight_carried()));
 }
 
+/* Format the carrying limit for message substitution. */
 char *tv_maxen(void)
 {
      return(spr("%d",weight_limit()));
 }
 
+/* Format the experience needed for the next level for message substitution. */
 char *tv_expnext(void)
 {
-     long needed;
+     long needed;  /* Needed */
 
      needed=((VDA->level+1)*VDA->level)*250+(VDA->level*(VDA->level-1))*250;
      return(l2as(needed));
 }
 
+/* Format the upper body armor for message substitution. */
 char *tv_ubody(void)
 {
      return(worn_text(VDA->body[0]));
 }
 
+/* Format the lower body armor for message substitution. */
 char *tv_lbody(void)
 {
      return(worn_text(VDA->body[1]));
 }
 
+/* Format the left hand item for message substitution. */
 char *tv_lfhand(void)
 {
      return(worn_text(VDA->body[2]));
 }
 
+/* Format the right hand item for message substitution. */
 char *tv_rthand(void)
 {
      return(worn_text(VDA->body[3]));
 }
 
+/* Format the headgear for message substitution. */
 char *tv_head(void)
 {
      return(worn_text(VDA->body[4]));
 }
 
+/* Format the neckwear for message substitution. */
 char *tv_neck(void)
 {
      return(worn_text(VDA->body[5]));
 }
 
+/* Format the footwear for message substitution. */
 char *tv_feet(void)
 {
      return(worn_text(VDA->body[6]));
 }
 
+/* Format the left arm equipment for message substitution. */
 char *tv_lfarm(void)
 {
      return(worn_text(VDA->body[7]));
 }
 
+/* Format the right arm equipment for message substitution. */
 char *tv_rtarm(void)
 {
      return(worn_text(VDA->body[8]));
 }
 
+/* Format the hand protection for message substitution. */
 char *tv_hands(void)
 {
      return(worn_text(VDA->body[9]));
 }
 
+/* Return the name of the item worn in this slot. */
 char *worn_text(int number)
 {
      setbtv(gamebb);
@@ -467,106 +515,127 @@ char *worn_text(int number)
      return(item.name);
 }
 
+/* Show the item in sack slot 1. */
 char *tv_inv1(void)
 {
      return(sack_text(VDA->sack[0]));
 }
 
+/* Show the item in sack slot 2. */
 char *tv_inv2(void)
 {
      return(sack_text(VDA->sack[1]));
 }
 
+/* Show the item in sack slot 3. */
 char *tv_inv3(void)
 {
      return(sack_text(VDA->sack[2]));
 }
 
+/* Show the item in sack slot 4. */
 char *tv_inv4(void)
 {
      return(sack_text(VDA->sack[3]));
 }
 
+/* Show the item in sack slot 5. */
 char *tv_inv5(void)
 {
      return(sack_text(VDA->sack[4]));
 }
 
+/* Show the item in sack slot 6. */
 char *tv_inv6(void)
 {
      return(sack_text(VDA->sack[5]));
 }
 
+/* Show the item in sack slot 7. */
 char *tv_inv7(void)
 {
      return(sack_text(VDA->sack[6]));
 }
 
+/* Show the item in sack slot 8. */
 char *tv_inv8(void)
 {
      return(sack_text(VDA->sack[7]));
 }
 
+/* Show the item in sack slot 9. */
 char *tv_inv9(void)
 {
      return(sack_text(VDA->sack[8]));
 }
 
+/* Show the item in sack slot 10. */
 char *tv_inv10(void)
 {
      return(sack_text(VDA->sack[9]));
 }
 
+/* Show the item in sack slot 11. */
 char *tv_inv11(void)
 {
      return(sack_text(VDA->sack[10]));
 }
 
+/* Show the item in sack slot 12. */
 char *tv_inv12(void)
 {
      return(sack_text(VDA->sack[11]));
 }
 
+/* Show the item in sack slot 13. */
 char *tv_inv13(void)
 {
      return(sack_text(VDA->sack[12]));
 }
 
+/* Show the item in sack slot 14. */
 char *tv_inv14(void)
 {
      return(sack_text(VDA->sack[13]));
 }
 
+/* Show the item in sack slot 15. */
 char *tv_inv15(void)
 {
      return(sack_text(VDA->sack[14]));
 }
 
+/* Show the item in sack slot 16. */
 char *tv_inv16(void)
 {
      return(sack_text(VDA->sack[15]));
 }
 
+/* Show the item in sack slot 17. */
 char *tv_inv17(void)
 {
      return(sack_text(VDA->sack[16]));
 }
 
+/* Show the item in sack slot 18. */
 char *tv_inv18(void)
 {
      return(sack_text(VDA->sack[17]));
 }
 
+/* Show the item in sack slot 19. */
 char *tv_inv19(void)
 {
      return(sack_text(VDA->sack[18]));
 }
 
+/* Show the item in sack slot 20. */
 char *tv_inv20(void)
 {
      return(sack_text(VDA->sack[19]));
 }
 
+/* Format the item stored in the selected sack slot. */
 char *sack_text(int number)
 {
      setbtv(gamebb);
@@ -580,6 +649,7 @@ char *sack_text(int number)
      }
 }
 
+/* Format the help entry's room for message substitution. */
 char *tv_hlproom(void)
 {
      if (HLPV->room < 1) {
@@ -590,6 +660,7 @@ char *tv_hlproom(void)
      }
 }
 
+/* Format the help entry type for message substitution. */
 char *tv_hlptype(void)
 {
      switch (help.type) {
@@ -602,31 +673,37 @@ char *tv_hlptype(void)
      }
 }
 
+/* Format the help topic for message substitution. */
 char *tv_hlptopic(void)
 {
      return(&help.key[30]);
 }
 
+/* Format the help access level for message substitution. */
 char *tv_hlplvl(void)
 {
      return(spr("%d",help.level));
 }
 
+/* Format the room name for message substitution. */
 char *tv_rname(void)
 {
      return(room.name);
 }
 
+/* Format the room number for message substitution. */
 char *tv_rnum(void)
 {
      return(spr("%ld",room.number));
 }
 
+/* Format the room class for message substitution. */
 char *tv_rcls(void)
 {
      return(spr("%d",room.class));
 }
 
+/* Format the room description for message substitution. */
 char *tv_rdesc(void)
 {
      setbtv(helpbb);
@@ -640,6 +717,7 @@ char *tv_rdesc(void)
      }
 }
 
+/* Format the gold on the floor for message substitution. */
 char *tv_rgold(void)
 {
      if (room.gold) {
@@ -650,6 +728,7 @@ char *tv_rgold(void)
      }
 }
 
+/* Format the food on the floor for message substitution. */
 char *tv_rfood(void)
 {
      if (room.food) {
@@ -660,16 +739,19 @@ char *tv_rfood(void)
      }
 }
 
+/* Format the other user's channel for message substitution. */
 char *tv_othusn(void)
 {
      return(spr("%d",othusn));
 }
 
+/* Format the other player's name for message substitution. */
 char *tv_othplyrname(void)
 {
      return(VDP(othusn)->name);
 }
 
+/* Format the combat restriction for message substitution. */
 char *tv_nofiteroom(void)
 {
      if (VDA->rmflags&RM_PEACE) {
@@ -680,6 +762,7 @@ char *tv_nofiteroom(void)
      }
 }
 
+/* Format the room trap setting for message substitution. */
 char *tv_traproom(void)
 {
      if (VDA->rmflags&RM_TRAP) {
@@ -690,6 +773,7 @@ char *tv_traproom(void)
      }
 }
 
+/* Format the room poison setting for message substitution. */
 char *tv_poisonroom(void)
 {
      if (VDA->rmflags&RM_POISON) {
@@ -700,6 +784,7 @@ char *tv_poisonroom(void)
      }
 }
 
+/* Format the room healing setting for message substitution. */
 char *tv_healroom(void)
 {
      if (VDA->rmflags&RM_HEALING) {
@@ -710,6 +795,7 @@ char *tv_healroom(void)
      }
 }
 
+/* Format the room darkness setting for message substitution. */
 char *tv_darkroom(void)
 {
      if (VDA->rmflags&RM_DARK) {
@@ -720,6 +806,7 @@ char *tv_darkroom(void)
      }
 }
 
+/* Format the room silence setting for message substitution. */
 char *tv_silentroom(void)
 {
      if (VDA->rmflags&RM_SILENT) {
@@ -730,6 +817,7 @@ char *tv_silentroom(void)
      }
 }
 
+/* Format the room sleep setting for message substitution. */
 char *tv_sleepyroom(void)
 {
      if (VDA->rmflags&RM_TIRING) {
@@ -740,6 +828,7 @@ char *tv_sleepyroom(void)
      }
 }
 
+/* Format the room locker setting for message substitution. */
 char *tv_lockerroom(void)
 {
      if (VDA->rmflags&RM_LOCKERS) {
@@ -750,6 +839,7 @@ char *tv_lockerroom(void)
      }
 }
 
+/* Format the north exit for the room map. */
 char *tv_exn(void)
 {
      if (!VDA->exits[0]) {
@@ -763,6 +853,7 @@ char *tv_exn(void)
      }
 }
 
+/* Format the south exit for the room map. */
 char *tv_exs(void)
 {
      if (!VDA->exits[1]) {
@@ -776,6 +867,7 @@ char *tv_exs(void)
      }
 }
 
+/* Format the east exit for the room map. */
 char *tv_exe(void)
 {
      if (!VDA->exits[2]) {
@@ -789,6 +881,7 @@ char *tv_exe(void)
      }
 }
 
+/* Format the west exit for the room map. */
 char *tv_exw(void)
 {
      if (!VDA->exits[3]) {
@@ -802,6 +895,7 @@ char *tv_exw(void)
      }
 }
 
+/* Format the northeast exit for the room map. */
 char *tv_exne(void)
 {
      if (!VDA->diags[0]) {
@@ -815,6 +909,7 @@ char *tv_exne(void)
      }
 }
 
+/* Format the northwest exit for the room map. */
 char *tv_exnw(void)
 {
      if (!VDA->diags[1]) {
@@ -828,6 +923,7 @@ char *tv_exnw(void)
      }
 }
 
+/* Format the southeast exit for the room map. */
 char *tv_exse(void)
 {
      if (!VDA->diags[2]) {
@@ -841,6 +937,7 @@ char *tv_exse(void)
      }
 }
 
+/* Format the southwest exit for the room map. */
 char *tv_exsw(void)
 {
      if (!VDA->diags[3]) {
@@ -854,6 +951,7 @@ char *tv_exsw(void)
      }
 }
 
+/* Format the upward exit for the room map. */
 char *tv_exa(void)
 {
      if (!VDA->exits[4]) {
@@ -867,6 +965,7 @@ char *tv_exa(void)
      }
 }
 
+/* Format the downward exit for the room map. */
 char *tv_exb(void)
 {
      if (!VDA->exits[5]) {
@@ -880,6 +979,7 @@ char *tv_exb(void)
      }
 }
 
+/* Format the other player's hit points for message substitution. */
 char *tv_othhp(void)
 {
      if (is_dying(othusn)) {
@@ -893,11 +993,13 @@ char *tv_othhp(void)
      }
 }
 
+/* Format the other player's maximum hit points for message substitution. */
 char *tv_othmaxhp(void)
 {
      return(spr("%d",VDP(othusn)->maxhp));
 }
 
+/* Format the other player's energy for message substitution. */
 char *tv_othenergy(void)
 {
      if (VDP(othusn)->energy < VDP(othusn)->agi) {
@@ -911,11 +1013,13 @@ char *tv_othenergy(void)
      }
 }
 
+/* Format the other player's maximum energy for message substitution. */
 char *tv_othmaxenergy(void)
 {
      return(spr("%d",VDP(othusn)->agi*5));
 }
 
+/* Format the other player's food for message substitution. */
 char *tv_othfood(void)
 {
      if (VDP(othusn)->food < 25) {
@@ -929,9 +1033,10 @@ char *tv_othfood(void)
      }
 }
 
+/* Format the food gauge for message substitution. */
 char *tv_foodbar(void)
 {
-     char *bar;
+     char *bar;  /* Status gauge text */
 
      bar="     ";
      if (VDP(othusn)->food <= 10L) {
@@ -959,6 +1064,7 @@ char *tv_foodbar(void)
      return(bar);
 }
 
+/* Format the health gauge for message substitution. */
 char *tv_healbar(void)
 {
      if (is_dying(othusn)) {
@@ -972,6 +1078,7 @@ char *tv_healbar(void)
      }
 }
 
+/* Format the energy gauge for message substitution. */
 char *tv_enerbar(void)
 {
      if (VDP(othusn)->energy < VDP(othusn)->agi) {
@@ -988,7 +1095,7 @@ char *tv_enerbar(void)
 /* A room number on the map, 6 wide. */
 char *center_number(long number)
 {
-     int digits;
+     int digits;  /* Digits */
 
      digits=strlen(l2as(number));
      switch (digits) {
@@ -1012,7 +1119,7 @@ char *center_number(long number)
 /* The same in reverse video, for a hidden exit. */
 char *center_hidden(long number)
 {
-     int digits;
+     int digits;  /* Digits */
 
      digits=strlen(l2as(number));
      switch (digits) {
@@ -1039,6 +1146,7 @@ char *bar(long percent)
      return(spr("%c%c%c%c%c",bar_char(percent),bar_char((percent-20)),bar_char((percent-40)),bar_char((percent-60)),bar_char((percent-80))));
 }
 
+/* Choose the glyph for one segment of a gauge. */
 char bar_char(long percent)
 {
      if (percent >= 20L) {
@@ -1055,71 +1163,85 @@ char bar_char(long percent)
      return(' ');
 }
 
+/* Format the spell name for message substitution. */
 char *tv_splname(void)
 {
      return(&SPLV->key[1]);
 }
 
+/* Format the spell level for message substitution. */
 char *tv_spllvl(void)
 {
      return(spr("%d",SPLV->level));
 }
 
+/* Format the spell energy cost for message substitution. */
 char *tv_splmp(void)
 {
      return(spr("%d",SPLV->energy));
 }
 
+/* Format the spell range for message substitution. */
 char *tv_splrng(void)
 {
      return(splrng[SPLV->range-1]);
 }
 
+/* Format the spell potency for message substitution. */
 char *tv_splpot(void)
 {
      return(spr("%d",SPLV->power));
 }
 
+/* Show the item required for spell component 1. */
 char *tv_splitm1(void)
 {
      return(spr("%d",SPLV->items[0]));
 }
 
+/* Show the item required for spell component 2. */
 char *tv_splitm2(void)
 {
      return(spr("%d",SPLV->items[1]));
 }
 
+/* Show the item required for spell component 3. */
 char *tv_splitm3(void)
 {
      return(spr("%d",SPLV->items[2]));
 }
 
+/* Show the item required for spell component 4. */
 char *tv_splitm4(void)
 {
      return(spr("%d",SPLV->items[3]));
 }
 
+/* Show the item required for spell component 5. */
 char *tv_splitm5(void)
 {
      return(spr("%d",SPLV->items[4]));
 }
 
+/* Show the item required for spell component 6. */
 char *tv_splitm6(void)
 {
      return(spr("%d",SPLV->items[5]));
 }
 
+/* Show the item required for spell component 7. */
 char *tv_splitm7(void)
 {
      return(spr("%d",SPLV->items[6]));
 }
 
+/* Show the item required for spell component 8. */
 char *tv_splitm8(void)
 {
      return(spr("%d",SPLV->items[7]));
 }
 
+/* Report whether casting consumes component 1. */
 char *tv_splitm1u(void)
 {
      if (SPLV->consumed&1) {
@@ -1130,6 +1252,7 @@ char *tv_splitm1u(void)
      }
 }
 
+/* Report whether casting consumes component 2. */
 char *tv_splitm2u(void)
 {
      if (SPLV->consumed&2) {
@@ -1140,6 +1263,7 @@ char *tv_splitm2u(void)
      }
 }
 
+/* Report whether casting consumes component 3. */
 char *tv_splitm3u(void)
 {
      if (SPLV->consumed&4) {
@@ -1150,6 +1274,7 @@ char *tv_splitm3u(void)
      }
 }
 
+/* Report whether casting consumes component 4. */
 char *tv_splitm4u(void)
 {
      if (SPLV->consumed&8) {
@@ -1160,6 +1285,7 @@ char *tv_splitm4u(void)
      }
 }
 
+/* Report whether casting consumes component 5. */
 char *tv_splitm5u(void)
 {
      if (SPLV->consumed&16) {
@@ -1170,6 +1296,7 @@ char *tv_splitm5u(void)
      }
 }
 
+/* Report whether casting consumes component 6. */
 char *tv_splitm6u(void)
 {
      if (SPLV->consumed&32) {
@@ -1180,6 +1307,7 @@ char *tv_splitm6u(void)
      }
 }
 
+/* Report whether casting consumes component 7. */
 char *tv_splitm7u(void)
 {
      if (SPLV->consumed&64) {
@@ -1190,6 +1318,7 @@ char *tv_splitm7u(void)
      }
 }
 
+/* Report whether casting consumes component 8. */
 char *tv_splitm8u(void)
 {
      if (SPLV->consumed&128) {

@@ -23,6 +23,7 @@ int room_is_open(void)
      return(0);
 }
 
+/* Roll a value between the given bounds. */
 long random_between(long low,long high)
 {
      if (high <= low) {
@@ -37,9 +38,9 @@ long random_between(long low,long high)
 int use_components(void)
 {
      int i;
-     int found;
+     int found;  /* Matching entry located */
      int n;
-     char before[40];
+     char before[40];  /* Before */
 
      movmem(VDA->sack,before,40);
      for (n=0 ; n < 8 ; n++) {
@@ -62,6 +63,7 @@ int use_components(void)
      return(found);
 }
 
+/* Locate a player by name. */
 int find_player(int *chan)
 {
      return(find_player_word(chan,1));
@@ -70,7 +72,7 @@ int find_player(int *chan)
 /* Find a player in the room by "#channel" or by the start of the name; returns how many match. */
 int find_player_word(int *chan,int word)
 {
-     int found;
+     int found;  /* Matching entry located */
 
      found=0;
      if (*margv[word] == '#') {
@@ -95,8 +97,8 @@ int find_player_word(int *chan,int word)
 char *split_name(char *name,int word,int scope,int *found)
 {
      int i;
-     char *text;
-     int matches;
+     char *text;  /* Message contents */
+     int matches;  /* Number of matching entries */
 
      for (i=0 ; margc > i ; i++) {
           *margn[i]=0;
@@ -161,8 +163,8 @@ char *split_name(char *name,int word,int scope,int *found)
 /* How many players have this name?  Scope 0: on the system, 1: in the game, 2: in the room. */
 int match_name(char *name,int scope,int exact)
 {
-     int count;
-     int last;
+     int count;  /* Number of entries */
+     int last;  /* Last */
 
      count=0;
      for (othusn=0,othusp=user ; othusn < nterms ; othusn++,othusp++) {
@@ -194,12 +196,14 @@ int match_name(char *name,int scope,int exact)
      return(count);
 }
 
+/* Print the item editor menu. */
 void show_item_menu(void)
 {
      btumil(usrnum,255);
      prfmsg(usrptr->substt=IEDWHT,ITMV->name,ITMV->offense,ITMV->defense,ITMV->weight,ITMV->level,ITMV->energy,kinds[ITMV->body],ITMV->desc,ITMV->breaks);
 }
 
+/* Show the main game choices. */
 void show_main_menu(void)
 {
      prfmsg(usrptr->substt=GAMMNU);
@@ -230,6 +234,7 @@ int licensed_users(void)
      return(0);
 }
 
+/* Close module resources at shutdown. */
 void shut_down(void)
 {
      clsmsg(gamemb);
@@ -262,6 +267,7 @@ int new_room_edited(int quit)
      return(1);
 }
 
+/* Finish the monster editor. */
 int monster_edited(int quit)
 {
      setbtv(gamebb);
@@ -278,6 +284,7 @@ int monster_edited(int quit)
      return(1);
 }
 
+/* Finish the item editor. */
 int item_edited(int quit)
 {
      setbtv(gamebb);
@@ -293,6 +300,7 @@ int item_edited(int quit)
      return(1);
 }
 
+/* Insert a new room. */
 void add_room(char class)
 {
      setbtv(roombb);
@@ -358,9 +366,9 @@ int valid_name(char *name)
 int roll_dice(int dicecode)
 {
      int i;
-     int total;
-     int count;
-     int sides;
+     int total;  /* Total */
+     int count;  /* Number of entries */
+     int sides;  /* Sides */
 
      count=(dicecode/6)+1;
      sides=die_sides(dicecode);
@@ -373,15 +381,17 @@ int roll_dice(int dicecode)
      return(total);
 }
 
+/* Decode the number of sides on a die. */
 int die_sides(int dicecode)
 {
      return(dice[(dicecode%6)]);
 }
 
+/* Format a dice code for display. */
 char *dice_text(int dicecode)
 {
-     int count;
-     int sides;
+     int count;  /* Number of entries */
+     int sides;  /* Sides */
 
      count=(dicecode/6);
      sides=die_sides(dicecode%6);
@@ -392,9 +402,9 @@ char *dice_text(int dicecode)
 int parse_dice(char *text)
 {
      char *p;
-     int dicecode;
-     int count;
-     int kind;
+     int dicecode;  /* Dicecode */
+     int count;  /* Number of entries */
+     int kind;  /* Kind */
 
      p=vdatmp;
      while (*text != 'd' && *text != 'D') {
@@ -421,10 +431,11 @@ int parse_dice(char *text)
      return(dicecode);
 }
 
+/* Identify the die type. */
 int die_kind(char *text)
 {
      int i;
-     int sides;
+     int sides;  /* Sides */
 
      sides=atol(text);
      for (i=0 ; i < 7 ; i++) {
@@ -497,6 +508,7 @@ void create_samples(void)
      rstbtv();
 }
 
+/* Load the command definitions. */
 void load_commands(void)
 {
      usecmd=stgopt(USECMD);
@@ -561,7 +573,7 @@ void load_commands(void)
 /* Points for killing `monster`. */
 long kill_experience(void)
 {
-     long points;
+     long points;  /* Points */
 
      points=random_between(monster.minhp,monster.maxhp);
      points=points*monster.offense/15+points*monster.defense/15+points/4+1;

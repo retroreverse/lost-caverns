@@ -6,13 +6,14 @@
 #include "chrgame.h"
 #include "lc.h"
 
+/* Resolve a movement command. */
 int walk_command(void)
 {
-     int dir;
-     long next;
+     int dir;  /* Direction of travel */
+     long next;  /* Continue to the next line */
      char i;
-     char pick;
-     char ways;
+     char pick;  /* Pick */
+     char ways;  /* Ways */
 
      if (margc == 1 && sameas(margv[0],entcmd)) {
           VDA->energy-=2;
@@ -160,10 +161,10 @@ int walk_command(void)
 void wander(long number)
 {
      int i;
-     int place;
-     int chan;
-     int dir;
-     long next;
+     int place;  /* Place */
+     int chan;  /* Selected BBS channel */
+     int dir;  /* Direction of travel */
+     long next;  /* Continue to the next line */
 
      if (random_between(1L,movefreq) == 1) {
           for (chan=0 ; nterms > chan ; chan++) {

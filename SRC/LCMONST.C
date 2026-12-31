@@ -10,7 +10,7 @@
 int misc_command(void)
 {
      unsigned i;
-     int target;
+     int target;  /* Selected target */
 
      if (margc == 0) {
           VDA->lastroom=VDA->room;
@@ -97,9 +97,9 @@ int misc_command(void)
 /* The monster editor. */
 void edit_monsters(void)
 {
-     unsigned value;
-     int signedval;
-     int number;
+     unsigned value;  /* Numeric value being processed */
+     int signedval;  /* Signedval */
+     int number;  /* Record identifier */
 
      switch (usrptr->substt) {
      case MONMNU:
@@ -549,8 +549,8 @@ void edit_monsters(void)
 void spawn_monster(long number)
 {
      int n;
-     int place;
-     int count;
+     int place;  /* Place */
+     int count;  /* Number of entries */
      int i;
      int j;
 
@@ -643,8 +643,8 @@ void spawn_monster(long number)
 void spawn_unique(long number)
 {
      int n;
-     int place;
-     int count;
+     int place;  /* Place */
+     int count;  /* Number of entries */
      int i;
      int j;
 
@@ -733,16 +733,19 @@ void spawn_unique(long number)
      }
 }
 
+/* Display the monster editor choices. */
 void show_monster_menu(void)
 {
      prfmsg(usrptr->substt=MONEDW,MONV->shownclass,MONV->number,MONV->name,MONV->maxhp,MONV->minhp,dice_text(MONV->offense),MONV->defense,MONV->gold,MONV->most,MONV->temper,MONV->spell,MONV->greed,MONV->alignment);
 }
 
+/* Ask for confirmation of the monster entry. */
 void confirm_monster(void)
 {
      prfmsg(usrptr->substt=MONSUR,MONV->name,MONV->maxhp,MONV->minhp,dice_text(MONV->offense),MONV->class,MONV->gold,MONV->temper);
 }
 
+/* Enumerate monster definitions. */
 void list_monsters(void)
 {
      setbtv(gamebb);
@@ -755,6 +758,7 @@ void list_monsters(void)
      }
 }
 
+/* Insert a new monster definition. */
 void save_new_monster(void)
 {
      int n;
@@ -799,6 +803,7 @@ void save_new_monster(void)
      }
 }
 
+/* Replace the stored monster definition. */
 void update_monster(void)
 {
      int i;
@@ -827,6 +832,7 @@ void update_monster(void)
      }
 }
 
+/* Print the game prompt. */
 void show_prompt(int chan)
 {
      othusn=chan;
@@ -837,8 +843,8 @@ void show_prompt(int chan)
 /* If the prompt is still the last thing on the screen, write it again with the new figures. */
 void refresh_prompt(int chan)
 {
-     int lines;
-     int columns;
+     int lines;  /* Lines */
+     int columns;  /* Columns */
 
      if (is_playing(chan)) {
           if (VDP(chan)->energy < 0) {
@@ -857,10 +863,11 @@ void refresh_prompt(int chan)
      }
 }
 
+/* Count line breaks in the output. */
 int count_lines(char *text)
 {
      int i;
-     int count;
+     int count;  /* Number of entries */
 
      count=0;
      for (i=0 ; strlen(text) > i ; i++) {
@@ -871,9 +878,10 @@ int count_lines(char *text)
      return(count);
 }
 
+/* Measure the final line for prompt placement. */
 int last_line_length(char *text)
 {
-     int length;
+     int length;  /* Length */
 
      length=0;
      while (*text != 0) {
@@ -890,8 +898,8 @@ int last_line_length(char *text)
 /* The monster that hit the player also casts its spell. */
 void monster_spell(int chan,int place)
 {
-     int power;
-     int resist;
+     int power;  /* Effect strength */
+     int resist;  /* Resist */
 
      setbtv(gamebb);
      if (acqbtv(&spell,spr("2%s",strupr(VDP(chan)->monspl[place])),0)) {
@@ -909,6 +917,7 @@ void monster_spell(int chan,int place)
      rstbtv();
 }
 
+/* Increase a monster's anger. */
 char more_anger(int health,char anger)
 {
      if (anger) {
@@ -929,6 +938,7 @@ char more_anger(int health,char anger)
      return(anger);
 }
 
+/* Reduce a monster's anger. */
 char less_anger(int health,char anger)
 {
      if (anger && health > 5 && anger > 2 && anger < 10) {
@@ -937,6 +947,7 @@ char less_anger(int health,char anger)
      return(anger);
 }
 
+/* Send game output to the selected player. */
 void output(int chan)
 {
      outprf(chan);

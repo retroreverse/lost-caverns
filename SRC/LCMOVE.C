@@ -9,7 +9,7 @@
 /* Is the first word the start of a move this player may use? */
 int try_move(void)
 {
-     char word[120];
+     char word[120];  /* Word */
 
      setbtv(gamebb);
      stzcpy(word,margv[0],110);
@@ -24,6 +24,7 @@ int try_move(void)
      return(1);
 }
 
+/* Display the move editor choices. */
 void show_move_menu(void)
 {
      prfmsg(MOVSH1A,&MOVV->key[1],MOVV->level,MOVV->creator);
@@ -35,7 +36,7 @@ void show_move_menu(void)
 /* Tell both rooms that the player walked from one to the other. */
 void announce_walk(void)
 {
-     int dir;
+     int dir;  /* Direction of travel */
 
      if (!VDA->invis) {
           dir=direction(margv[0]);
@@ -46,6 +47,7 @@ void announce_walk(void)
      }
 }
 
+/* Insert a new move definition. */
 void save_new_move(void)
 {
      setbtv(gamebb);
@@ -61,6 +63,7 @@ void save_new_move(void)
      }
 }
 
+/* Replace a stored move definition. */
 void update_move(void)
 {
      setbtv(gamebb);
@@ -80,6 +83,7 @@ void update_move(void)
      }
 }
 
+/* Fetch a special move by key. */
 int load_move(void)
 {
      setbtv(gamebb);
@@ -100,9 +104,10 @@ int load_move(void)
      }
 }
 
+/* Enumerate the available moves. */
 void list_moves(void)
 {
-     int count;
+     int count;  /* Number of entries */
 
      count=0;
      setbtv(gamebb);
@@ -118,6 +123,7 @@ void list_moves(void)
      prf("\r\r");
 }
 
+/* Return the editor to its move menu. */
 void back_to_move_menu(void)
 {
      if (session->flags&S_EDITING) {
@@ -131,15 +137,15 @@ void back_to_move_menu(void)
 /* Use the move in `move` on a monster (its number, 1-5) or on a player (a name). */
 void use_move(void)
 {
-     int target;
-     int damage;
-     int chan;
+     int target;  /* Selected target */
+     int damage;  /* Encoded damage roll */
+     int chan;  /* Selected BBS channel */
      int i;
      int n;
-     int place;
-     int resist;
-     int power;
-     long amount;
+     int place;  /* Place */
+     int resist;  /* Resist */
+     int power;  /* Effect strength */
+     long amount;  /* Quantity being transferred */
 
      if (VDA->level >= move.level) {
           if (margc == 2 && strlen(margv[1]) == 1 && margv[1][0] > '0' && margv[1][0] < '6') {
@@ -350,7 +356,7 @@ void use_move(void)
 /* The move editor. */
 void edit_moves(void)
 {
-     unsigned value;
+     unsigned value;  /* Numeric value being processed */
 
      switch (usrptr->substt) {
      case MOVMNU:

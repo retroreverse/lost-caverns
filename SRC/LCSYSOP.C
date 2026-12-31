@@ -6,10 +6,11 @@
 #include "chrgame.h"
 #include "lc.h"
 
+/* Dispatch privileged game commands. */
 int sysop_command(void)
 {
      int i;
-     unsigned value;
+     unsigned value;  /* Numeric value being processed */
      int saved;
 
      if (margc != 4 && sameas(margv[0],shopadd) && hasmkey(GAMEOP)) {
@@ -327,9 +328,10 @@ void wipe_next_room(void)
      }
 }
 
+/* Wipe the selected room. */
 void wipe_room(long number)
 {
-     int count;
+     int count;  /* Number of entries */
      int i;
 
      setbtv(roombb);
@@ -370,6 +372,7 @@ void clear_next_room(void)
      }
 }
 
+/* Clear the selected room. */
 void clear_room(long number)
 {
      int i;

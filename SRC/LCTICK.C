@@ -10,14 +10,14 @@
 void player_attacks(void)
 {
      int n;
-     int chan;
-     int target;
-     int armed;
-     int part;
-     int place;
+     int chan;  /* Selected BBS channel */
+     int target;  /* Selected target */
+     int armed;  /* Armed */
+     int part;  /* Part */
+     int place;  /* Place */
      int i;
      int saved;
-     int killed;
+     int killed;  /* Killed */
 
      killed=0;
      setmbk(gamemb);
@@ -219,9 +219,9 @@ void player_attacks(void)
 void new_monsters(void)
 {
      int n;
-     int place;
-     int count;
-     long number;
+     int place;  /* Place */
+     int count;  /* Number of entries */
+     long number;  /* Record identifier */
      int i;
      int j;
 
@@ -316,10 +316,10 @@ void new_monsters(void)
 /* The monsters attack the players. */
 void monster_attacks(void)
 {
-     int victim;
-     int chan;
-     int place;
-     int damage;
+     int victim;  /* Victim */
+     int chan;  /* Selected BBS channel */
+     int place;  /* Place */
+     int damage;  /* Encoded damage roll */
      int saved;
 
      setmbk(gamemb);
@@ -410,7 +410,7 @@ void monster_attacks(void)
 /* Every 15 seconds: hunger, healing, poison, and what the monsters do meanwhile. */
 void pass_time(void)
 {
-     int chan;
+     int chan;  /* Selected BBS channel */
      int i;
      int saved;
 
@@ -459,10 +459,10 @@ void pass_time(void)
 /* One monster of the room eats what lies there and may pick up gold or an item. */
 void feed_monster(long number)
 {
-     int place;
-     int slot;
+     int place;  /* Place */
+     int slot;  /* Selected table position */
      int i;
-     int chan;
+     int chan;  /* Selected BBS channel */
 
      setbtv(roombb);
      if (acqbtv(&room,spr("%8s",spr("%ld",number)),0)) {
@@ -550,6 +550,7 @@ void feed_monster(long number)
      rstbtv();
 }
 
+/* Choose the possessive pronoun for a player. */
 char *possessive(int chan)
 {
      if (VDP(chan)->sex == 'M') {

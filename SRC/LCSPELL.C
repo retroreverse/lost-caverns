@@ -6,10 +6,11 @@
 #include "chrgame.h"
 #include "lc.h"
 
+/* Process spell editor input. */
 void edit_spells(void)
 {
-     int value;
-     unsigned number;
+     int value;  /* Numeric value being processed */
+     unsigned number;  /* Record identifier */
 
      switch (usrptr->substt) {
      case SPLMNU:
@@ -367,6 +368,7 @@ void edit_spells(void)
      output(usrnum);
 }
 
+/* Parse a request to cast a spell. */
 int cast_command(void)
 {
      if (margc >= 1 && sameas(margv[0],castcmd)) {
@@ -388,14 +390,15 @@ int cast_command(void)
      return(1);
 }
 
+/* Resolve a cast against the selected target. */
 void cast_spell(void)
 {
-     int power;
-     int resist;
-     char dir;
-     long number;
-     unsigned found;
-     int chan;
+     int power;  /* Effect strength */
+     int resist;  /* Resist */
+     char dir;  /* Direction of travel */
+     long number;  /* Record identifier */
+     unsigned found;  /* Matching entry located */
+     int chan;  /* Selected BBS channel */
 
      switch (spell.range) {
      case 1:
@@ -488,6 +491,7 @@ void cast_spell(void)
      }
 }
 
+/* Check the requirements for casting. */
 int can_cast(void)
 {
      if ((spell.classes&(long)(1<<VDA->class)) && VDA->level >= spell.level && use_components()) {
@@ -500,12 +504,12 @@ int can_cast(void)
 void spell_effect(int chan)
 {
      int i;
-     int count;
-     int power;
-     int place;
-     int slot;
+     int count;  /* Number of entries */
+     int power;  /* Effect strength */
+     int place;  /* Place */
+     int slot;  /* Selected table position */
      int n;
-     long number;
+     long number;  /* Record identifier */
 
      power=random_between(1L,spell.power);
      switch (spell.type) {
@@ -814,6 +818,7 @@ void spell_effect(int chan)
      }
 }
 
+/* Write the edited spell to storage. */
 void save_spell(void)
 {
      setbtv(gamebb);
@@ -826,6 +831,7 @@ void save_spell(void)
      rstbtv();
 }
 
+/* Enumerate spell definitions. */
 void list_spells(void)
 {
      setbtv(gamebb);
@@ -836,6 +842,7 @@ void list_spells(void)
      rstbtv();
 }
 
+/* Display the selected spell. */
 void show_spell(void)
 {
      prfmsg(SPLSUR2,&spell.key[1],spell.level,spell.energy,spell.items[0],((spell.consumed&1) ? "Disappears" : "Remains"),spell.items[1],((spell.consumed&2) ? "Disappears" : "Remains"),spell.items[2],((spell.consumed&4) ? "Disappears" : "Remains"),spell.items[3],((spell.consumed&8) ? "Disappears" : "Remains"),spell.items[4],((spell.consumed&16) ? "Disappears" : "Remains"),spell.items[5],((spell.consumed&32) ? "Disappears" : "Remains"),spell.items[6],((spell.consumed&64) ? "Disappears" : "Remains"),spell.items[7],((spell.consumed&128) ? "Disappears" : "Remains"));
@@ -865,6 +872,7 @@ void remove_bonuses(int chan)
      VDP(chan)->con-=numopt((VDP(chan)->race-1)*8-RACCON1,-9,9)-numopt((VDP(chan)->class-1)*6-CLSCON1,-9,9);
 }
 
+/* Apply temporary spell modifiers. */
 void add_bonuses(int chan)
 {
      if (VDP(chan)->sex == 'M') {

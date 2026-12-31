@@ -6,10 +6,11 @@
 #include "chrgame.h"
 #include "lc.h"
 
+/* Choose what to describe from the look command. */
 void look_command(void)
 {
      int n;
-     int chan;
+     int chan;  /* Selected BBS channel */
 
      if (margc == 3 && sameas(margv[1],"inv") && (n=atol(margv[2])) > 0 && n < 21) {
           look_sack(n-1);
@@ -46,6 +47,7 @@ void look_command(void)
      }
 }
 
+/* Inspect an item in the player's sack. */
 void look_sack(int slot)
 {
      setbtv(gamebb);
@@ -68,6 +70,7 @@ void look_sack(int slot)
      rstbtv();
 }
 
+/* Inspect an item lying in the room. */
 void look_floor(int slot)
 {
      setbtv(gamebb);
@@ -90,6 +93,7 @@ void look_floor(int slot)
      rstbtv();
 }
 
+/* Describe a monster in the room. */
 void look_monster(int place)
 {
      if (!VDA->mon[place]) {
@@ -105,6 +109,7 @@ void look_monster(int place)
      }
 }
 
+/* Show what lies beyond an exit. */
 void look_next_room(long number)
 {
      if (!number) {
@@ -115,6 +120,7 @@ void look_next_room(long number)
      }
 }
 
+/* Inspect another character. */
 void look_player(int chan)
 {
      prfmsg(LKNATY,VDA->name);
@@ -122,21 +128,24 @@ void look_player(int chan)
      describe_player(chan);
 }
 
+/* Show the caller's own appearance. */
 void look_self(void)
 {
      describe_player(usrnum);
 }
 
+/* Look up a description by keyword. */
 int look_keyword(void)
 {
      return(show_keyword(spr("%ld%.60s",VDA->room,strupr(margv[1]))));
 }
 
+/* Format the visible details of a character. */
 void describe_player(int chan)
 {
-     char sex[8];
-     char possessive[4];
-     char pronoun[4];
+     char sex[8];  /* Character sex */
+     char possessive[4];  /* Possessive */
+     char pronoun[4];  /* Pronoun */
 
      prfmsg(SHWPLY,VDP(chan)->name,VDP(chan)->height,races[VDP(chan)->race],VDP(chan)->level,classes[VDP(chan)->class]);
      switch (VDP(chan)->sex) {

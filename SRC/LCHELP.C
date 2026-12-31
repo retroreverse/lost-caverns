@@ -6,10 +6,11 @@
 #include "chrgame.h"
 #include "lc.h"
 
+/* Process edits to a help topic. */
 void edit_help(void)
 {
-     int type;
-     unsigned value;
+     int type;  /* Record type code */
+     unsigned value;  /* Numeric value being processed */
 
      switch (usrptr->substt) {
      case HLPMNU:
@@ -303,6 +304,7 @@ void list_help(void)
      rstbtv();
 }
 
+/* Display the requested help topic. */
 void show_help(void)
 {
      rstrin();
@@ -317,6 +319,7 @@ void show_help(void)
      parsin();
 }
 
+/* Enumerate all help records. */
 void list_all_help(void)
 {
      setbtv(helpbb);
@@ -334,9 +337,10 @@ void list_all_help(void)
      rstbtv();
 }
 
+/* Show help for a matching keyword. */
 int show_keyword(char *key)
 {
-     char found;
+     char found;  /* Matching entry located */
 
      found=0;
      rstrin();
@@ -350,6 +354,7 @@ int show_keyword(char *key)
      return(found);
 }
 
+/* Resolve a keyword associated with this room. */
 int room_keyword(void)
 {
      rstrin();
@@ -363,6 +368,7 @@ char *help_key(void)
      return(spr("%s%s%s",(HLPV->type > 1 ? spr("%ld",HLPV->room) : ""),(HLPV->type > 2 ? ":" : ""),strupr(margv[0])));
 }
 
+/* Finish editing a help record. */
 int help_edited(int quit)
 {
      setmbk(gamemb);

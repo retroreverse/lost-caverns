@@ -6,6 +6,7 @@
 #include "chrgame.h"
 #include "lc.h"
 
+/* Save the editor's item record, inserting it if the key is new. */
 void save_item(void)
 {
      setbtv(gamebb);
@@ -31,6 +32,7 @@ void save_item(void)
      }
 }
 
+/* Show the contents of the player's sack. */
 void show_sack(void)
 {
      int i;
@@ -68,11 +70,11 @@ void list_items(void)
 /* Drop, use, give, get, cook, ready and the inventory commands. */
 int item_command(void)
 {
-     int slot;
-     int place;
-     unsigned amount;
-     int chan;
-     int other;
+     int slot;  /* Selected table position */
+     int place;  /* Place */
+     unsigned amount;  /* Quantity being transferred */
+     int chan;  /* Selected BBS channel */
+     int other;  /* Other participant */
 
      setbtv(gamebb);
      if (sameas(margv[0],dropcmd)) {
@@ -487,8 +489,8 @@ int has_item(int number)
 /* The item editor. */
 void edit_items(void)
 {
-     unsigned value;
-     int signedval;
+     unsigned value;  /* Numeric value being processed */
+     int signedval;  /* Signedval */
 
      switch (usrptr->substt) {
      case ITMMNU:
@@ -915,10 +917,11 @@ void edit_items(void)
      output(usrnum);
 }
 
+/* Total the weight of the player's inventory. */
 int weight_carried(void)
 {
      int i;
-     int weight;
+     int weight;  /* Weight used for encumbrance */
 
      weight=0;
      for (i=0 ; i < 20 ; i++) {
@@ -939,11 +942,13 @@ int weight_carried(void)
      return(weight);
 }
 
+/* Find the item worn in a body slot. */
 int worn_item(int part)
 {
      return(VDA->body[part]);
 }
 
+/* Find the equipment in another character's body slot. */
 int worn_item_of(int part,int chan)
 {
      return(VDP(chan)->body[part]);

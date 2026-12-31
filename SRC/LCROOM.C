@@ -6,10 +6,11 @@
 #include "chrgame.h"
 #include "lc.h"
 
+/* Choose a target among the room's occupants. */
 int pick_victim(long number)
 {
-     int chan;
-     int best;
+     int chan;  /* Selected BBS channel */
+     int best;  /* Best */
 
      best=-1;
      for (chan=0 ; nterms > chan ; chan++) {
@@ -25,9 +26,10 @@ int pick_victim(long number)
      }
 }
 
+/* Provoke monsters in the room. */
 void anger_room(long number)
 {
-     int chan;
+     int chan;  /* Selected BBS channel */
      int i;
 
      for (chan=0 ; nterms > chan ; chan++) {
@@ -45,7 +47,7 @@ void anger_room(long number)
 /* Send the text to the other players in the room. */
 void tell_others(long number)
 {
-     int chan;
+     int chan;  /* Selected BBS channel */
 
      for (chan=0 ; nterms > chan ; chan++) {
           if (in_room(chan,number) && usrnum != chan) {
@@ -58,7 +60,7 @@ void tell_others(long number)
 /* The same, and then their prompts. */
 void tell_others_prompt(long number)
 {
-     int chan;
+     int chan;  /* Selected BBS channel */
 
      for (chan=0 ; nterms > chan ; chan++) {
           if (in_room(chan,number) && usrnum != chan) {
@@ -75,6 +77,7 @@ void tell_others_prompt(long number)
      }
 }
 
+/* Send output to everyone in a room. */
 void tell_room(long number)
 {
      if (in_room(usrnum,number)) {
@@ -83,6 +86,7 @@ void tell_room(long number)
      tell_others(number);
 }
 
+/* Send room output and restore the prompts. */
 void tell_room_prompt(long number)
 {
      if (in_room(usrnum,number)) {
@@ -94,14 +98,16 @@ void tell_room_prompt(long number)
      clrprf();
 }
 
+/* Deliver output in the current room. */
 void tell_here(void)
 {
      tell_room(VDA->room);
 }
 
+/* Notify occupants of adjacent rooms. */
 void tell_neighbors(long number)
 {
-     int chan;
+     int chan;  /* Selected BBS channel */
 
      for (chan=0 ; nterms > chan ; chan++) {
           if (is_next_to(chan,number)) {
@@ -110,10 +116,11 @@ void tell_neighbors(long number)
      }
 }
 
+/* Test whether two rooms are adjacent. */
 int is_next_to(int chan,long number)
 {
      int i;
-     int found;
+     int found;  /* Matching entry located */
 
      found=0;
      if (is_playing(chan)) {
@@ -131,6 +138,7 @@ int is_next_to(int chan,long number)
      return(found);
 }
 
+/* Create the initial room in an empty database. */
 void create_first_room(void)
 {
      setbtv(roombb);
@@ -145,6 +153,7 @@ void create_first_room(void)
      rstbtv();
 }
 
+/* Describe the room to the caller. */
 void look_at_room(long number)
 {
      othusp=user;
@@ -173,6 +182,7 @@ void look_at_room(long number)
      }
 }
 
+/* Print the room description. */
 void show_room_text(void)
 {
      if (VDA->flags&P_VERBOSE) {
@@ -205,11 +215,12 @@ long exit_to(char way)
      }
 }
 
+/* List the room's exits. */
 void show_exits(void)
 {
-     char way;
-     char shown;
-     char count;
+     char way;  /* Direction of travel */
+     char shown;  /* Shown */
+     char count;  /* Number of entries */
 
      shown=1;
      count=0;
@@ -247,10 +258,11 @@ void show_exits(void)
      }
 }
 
+/* List players present here. */
 void show_players(void)
 {
-     char shown;
-     char count;
+     char shown;  /* Shown */
+     char count;  /* Number of entries */
 
      shown=1;
      count=0;
@@ -280,10 +292,11 @@ void show_players(void)
      }
 }
 
+/* List players in the specified room. */
 int show_players_in(long number)
 {
-     int count;
-     int shown;
+     int count;  /* Number of entries */
+     int shown;  /* Shown */
 
      shown=1;
      count=0;
@@ -314,10 +327,11 @@ int show_players_in(long number)
      }
 }
 
+/* Describe neighboring rooms. */
 void show_neighbors(void)
 {
-     int way;
-     int count;
+     int way;  /* Direction of travel */
+     int count;  /* Number of entries */
 
      for (way=0 ; way < 10 ; way++) {
           if (exit_to(way) && !(room.exitflg&HIDDEN(way))) {
@@ -328,6 +342,7 @@ void show_neighbors(void)
      }
 }
 
+/* Display the selected room. */
 void show_room(long number)
 {
      int i;
@@ -367,6 +382,7 @@ void show_room(long number)
      output(usrnum);
 }
 
+/* Translate a direction into an exit index. */
 int direction(char *word)
 {
      if (sameas(word,"n") || sameas(word,"north")) {
@@ -402,6 +418,7 @@ int direction(char *word)
      return(0);
 }
 
+/* Resolve the destination of a move. */
 long next_room(void)
 {
      if (VDA->dir >= 1 && VDA->dir <= 6) {
@@ -418,7 +435,7 @@ long next_room(void)
 /* The exit in the player's direction now leads to this room. */
 void connect_room(long number)
 {
-     int chan;
+     int chan;  /* Selected BBS channel */
 
      for (chan=0 ; nterms > chan ; chan++) {
           if (in_room(chan,VDA->room)) {
@@ -451,6 +468,7 @@ void connect_room(long number)
      output(usrnum);
 }
 
+/* Find an unused exit slot. */
 void next_free_exit(void)
 {
      do {
@@ -461,11 +479,13 @@ void next_free_exit(void)
      } while (VDA->dir < 11);
 }
 
+/* Reverse the direction of travel. */
 void turn_around(void)
 {
      VDA->dir=opposite(VDA->dir);
 }
 
+/* Look up the opposite direction. */
 int opposite(int dir)
 {
      switch (dir) {
@@ -488,6 +508,7 @@ int opposite(int dir)
      }
 }
 
+/* Find the direction leading to a room. */
 int direction_to(long number)
 {
      int i;
@@ -507,15 +528,16 @@ int direction_to(long number)
      return(0);
 }
 
+/* Process changes to room exits. */
 void edit_exits(void)
 {
-     unsigned value;
+     unsigned value;  /* Numeric value being processed */
      int i;
-     long number;
+     long number;  /* Record identifier */
      long saved;
-     char name[6];
-     long ways[6];
-     long diagways[4];
+     char name[6];  /* Display name */
+     long ways[6];  /* Ways */
+     long diagways[4];  /* Diagways */
 
      switch (usrptr->substt) {
      case ROOMDIR:
@@ -619,9 +641,10 @@ void edit_exits(void)
      output(usrnum);
 }
 
+/* Move the player through a warp. */
 void warp(void)
 {
-     long number;
+     long number;  /* Record identifier */
 
      setbtv(roombb);
      if (!acqbtv(NULL,spr("%8s",spr("%ld",room.warp)),0) || !room.warp) {
@@ -648,6 +671,7 @@ void warp(void)
      enter_room();
 }
 
+/* Finish editing the room. */
 int room_edited(int quit)
 {
      usrptr->state=chrstt;
@@ -658,6 +682,7 @@ int room_edited(int quit)
      return(1);
 }
 
+/* Read the selected room record. */
 int load_room(void)
 {
      setbtv(roombb);
@@ -678,8 +703,8 @@ void enter_room(void)
 {
      int i;
      int j;
-     int found;
-     int exists;
+     int found;  /* Matching entry located */
+     int exists;  /* Presence of each required file */
 
      i=0;
      othusp=user;

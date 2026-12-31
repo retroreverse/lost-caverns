@@ -9,7 +9,7 @@
 /* Death costs a level; at level 1 the character is gone. */
 void kill_player(int chan)
 {
-     long amount;
+     long amount;  /* Quantity being transferred */
      int saved;
 
      prfmsg(DEATHWOO);
@@ -96,6 +96,7 @@ void kill_player(int chan)
      }
 }
 
+/* Put the player into a stunned state. */
 void stun_player(int chan)
 {
      int saved;
@@ -111,6 +112,7 @@ void stun_player(int chan)
      curusr(saved);
 }
 
+/* Check whether the player can be seen. */
 int is_visible(int chan)
 {
      if (VDP(chan)->invis < 1) {
@@ -130,6 +132,7 @@ int target_score(int chan)
      }
 }
 
+/* Check the player's room membership. */
 int in_room(int chan,long number)
 {
      if (is_playing(chan) && VDP(chan)->room == number) {
@@ -147,6 +150,7 @@ int is_playing(int chan)
      return(0);
 }
 
+/* Test whether the user is in the game. */
 int in_game(int chan)
 {
      if (chan >= 0 && nterms > chan && user[chan].state == chrstt) {
@@ -155,6 +159,7 @@ int in_game(int chan)
      return(0);
 }
 
+/* Provoke the selected opponent. */
 void provoke(int chan)
 {
      if (VDP(chan)->temper < 5) {
@@ -165,6 +170,7 @@ void provoke(int chan)
      }
 }
 
+/* Advance the recovery from blindness. */
 void blindness_fades(int chan)
 {
      if (VDP(chan)->blind != 0) {
@@ -176,6 +182,7 @@ void blindness_fades(int chan)
      }
 }
 
+/* Advance the recovery from deafness. */
 void deafness_fades(int chan)
 {
      if (VDP(chan)->deaf != 0) {
@@ -187,6 +194,7 @@ void deafness_fades(int chan)
      }
 }
 
+/* Restore energy during a recovery tick. */
 void recover_energy(int chan)
 {
      VDP(chan)->energy+=VDP(chan)->agi;
@@ -195,6 +203,7 @@ void recover_energy(int chan)
      }
 }
 
+/* Apply the slower recovery rate. */
 void recover_slowly(int chan)
 {
      VDP(chan)->energy+=(VDP(chan)->agi/4);
@@ -203,6 +212,7 @@ void recover_slowly(int chan)
      }
 }
 
+/* Restore hit points during a recovery tick. */
 void recover_health(int chan)
 {
      VDP(chan)->hp+=((int)random_between(1L,VDP(chan)->con)/10)+1;
@@ -211,6 +221,7 @@ void recover_health(int chan)
      }
 }
 
+/* Check for poison in the current room. */
 void poisoned_room(int chan)
 {
      VDP(chan)->hp-=numopt(LCPOISDM,5,500);
@@ -219,6 +230,7 @@ void poisoned_room(int chan)
      }
 }
 
+/* Apply damage from poison. */
 int poison_hurts(int chan)
 {
      if (VDP(chan)->flags&P_POISONED) {
@@ -234,6 +246,7 @@ int poison_hurts(int chan)
      }
 }
 
+/* Consume food for the character. */
 int eat(int chan)
 {
      if (VDP(chan)->food) {
@@ -249,6 +262,7 @@ int eat(int chan)
      }
 }
 
+/* Advance the invisibility timer. */
 void invisibility_fades(int chan)
 {
      if (VDP(chan)->invis != 0) {
@@ -260,6 +274,7 @@ void invisibility_fades(int chan)
      }
 }
 
+/* Reduce the character's anger. */
 void calm_down(int chan)
 {
      if (VDP(chan)->temper != 0) {
@@ -267,6 +282,7 @@ void calm_down(int chan)
      }
 }
 
+/* Increase the character's anger. */
 void grow_angry(int chan)
 {
      if (VDP(chan)->temper < 255) {
@@ -282,9 +298,10 @@ void output_awake(int chan)
      }
 }
 
+/* Recalculate the player's armor. */
 void update_armor(void)
 {
-     int part;
+     int part;  /* Part */
 
      part=0;
      VDA->armor=VDA->agi;
@@ -301,9 +318,10 @@ void update_armor(void)
      }
 }
 
+/* Recalculate armor for the specified player. */
 void update_armor_of(int chan)
 {
-     int part;
+     int part;  /* Part */
 
      part=0;
      VDP(chan)->armor=VDP(chan)->agi;
@@ -320,6 +338,7 @@ void update_armor_of(int chan)
      }
 }
 
+/* Advance the recovery from dizziness. */
 void dizziness_fades(int chan)
 {
      if (VDP(chan)->flags&P_DIZZY) {
@@ -335,6 +354,7 @@ void dizziness_fades(int chan)
      }
 }
 
+/* Check for a stunned character. */
 int is_stunned(int chan)
 {
      if (VDP(chan)->stunned != 0) {
@@ -343,6 +363,7 @@ int is_stunned(int chan)
      return(0);
 }
 
+/* Check whether the player is near death. */
 int is_dying(int chan)
 {
      if (VDP(chan)->hp < (VDP(chan)->maxhp/10) || VDP(chan)->hp < 10) {
@@ -351,6 +372,7 @@ int is_dying(int chan)
      return(0);
 }
 
+/* Return the character to an awake state. */
 void wake_up(int chan)
 {
      if (is_stunned(chan)) {
@@ -369,7 +391,7 @@ void wake_up(int chan)
 void gain_level(void)
 {
      int i;
-     int attribute;
+     int attribute;  /* Attribute */
 
      if (((((long)(VDA->level+1)*VDA->level)*250)+((VDA->level*(VDA->level-1))*250)) <= VDA->exp) {
           if (VDA->level < 255) {
@@ -422,9 +444,10 @@ void gain_level(void)
      }
 }
 
+/* Charge the player for an attribute increase. */
 int buy_attribute(void)
 {
-     long price;
+     long price;  /* Quoted price */
 
      if (sameas(margv[1],"str")) {
           if (VDA->str > 99) {
@@ -503,9 +526,10 @@ int buy_attribute(void)
      }
 }
 
+/* Increase the requested attribute. */
 int raise_attribute(char *attribute,long *price)
 {
-     long value;
+     long value;  /* Numeric value being processed */
 
      value=(long)*attribute;
      if ((*price=value*value*200/(long)VDA->level) <= VDA->gold) {
@@ -598,6 +622,7 @@ void roll_character(void)
      prfmsg(CHAAGN);
 }
 
+/* Read the character from the player database. */
 int load_player(void)
 {
      int i;
@@ -659,6 +684,7 @@ int load_player(void)
      }
 }
 
+/* Write the character back to the player database. */
 void save_player(void)
 {
      int i;
@@ -724,6 +750,7 @@ void save_player(void)
      save_score();
 }
 
+/* Calculate the character's carrying capacity. */
 int weight_limit(void)
 {
      return(((VDA->str*VDA->str)/4));

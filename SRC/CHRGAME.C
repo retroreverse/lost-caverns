@@ -9,7 +9,7 @@
 char *kinds[9]={"Not Wearable","Head","Neck","Upper Body","Lower Body","Hand","Hands","Feet","Forearm"}; /* where an item is worn */
 char attcnt=0;                     /* counts attack_task() up to attrate */
 int nummons=0;                     /* monsters in all rooms */
-struct module chrgame={
+struct module chrgame={  /* Module callback table */
      "",
      login_message,
      play,
@@ -29,124 +29,124 @@ struct btvblk *highbb=0;           /* CHRHIGH.DAT */
 struct btvblk *roombb=0;           /* CHRROOM.DAT */
 struct btvblk *plyrbb=0;           /* CHRPLYR.DAT */
 struct btvblk *helpbb=0;           /* CHRGHLP.DAT */
-FILE *gamemb=0;
+FILE *gamemb=0;  /* Game message file */
 char actcode[11]={0};              /* made by make_actcode() */
 char regist;                       /* 1: registered */
 unsigned highitem;                 /* highest item number */
 char monanger;                     /* seconds between the attacks of monsters */
-char attrate;
+char attrate;  /* Interval between attack updates */
 int curclass;                      /* number of monster classes */
 long highlock;                     /* highest locker number */
 long highroom;                     /* highest room number */
 int chrstt;                        /* the module's state number */
-int maxusers;
+int maxusers;  /* Player limit */
 int hlthst;                        /* most health of a new character */
-int maxrac;
-int maxcls;
+int maxrac;  /* Race count limit */
+int maxcls;  /* Class count limit */
 int wipecyc;                       /* seconds between two rooms when all are wiped */
 int goldxch;                       /* gold for a platinum piece */
 int platxch;                       /* gold given for one */
 int goldstar;                      /* gold and platinum of a new character */
-int platstar;
+int platstar;  /* Starting platinum balance */
 long cntwip;                       /* next room to wipe */
 long cntclr;                       /* next room to clear */
 int monrsv;                        /* never used */
 int monbir;                        /* seconds between new monsters */
 int monrat;                        /* monsters per room */
-int maxmons;
+int maxmons;  /* Limit on active monsters */
 int movefreq;                      /* a monster wanders once in so many times */
 char *classes[25];                 /* texts from the message file */
-char *races[25];
+char *races[25];  /* Race names */
 char *dfspsc;                      /* a spell works, a spell fails */
-char *dfspfl;
-char *splrng[5];
-char *spltyp[23];
-char *bodypart[10];
-char *strength[20];
-char *smarts[5];
-char *charisma[8];
-char *wornon[10];
+char *dfspfl;  /* Default spell failure message */
+char *splrng[5];  /* Spell range descriptions */
+char *spltyp[23];  /* Spell effect names */
+char *bodypart[10];  /* Equipment slot names */
+char *strength[20];  /* Strength descriptions */
+char *smarts[5];  /* Intelligence descriptions */
+char *charisma[8];  /* Charisma descriptions */
+char *wornon[10];  /* Body locations for equipment */
 char *dirstg[11];                  /* directions, long and short */
-char *shtstg[11];
+char *shtstg[11];  /* Short direction names */
 int lockcost[3];                   /* read, but never charged */
-int locksize[3];
-long lockgold[3];
-long lockfood[3];
+int locksize[3];  /* Item capacity by locker tier */
+long lockgold[3];  /* Gold limit by locker tier */
+long lockfood[3];  /* Food limit by locker tier */
 char cmdrsv[14];                   /* never used */
 char *shopadd;                     /* the words of the commands */
-char *dropcmd;
-char *ridecmd;
-char *dbugcmd;
-char *nummcmd;
-char *wipecmd;
-char *wipacmd;
-char *warpcmd;
-char *shopcmd;
-char *shopdcmd;
-char *showcmd;
-char *editcmd;
-char *edmdcmd;
-char *highcmd;
-char *aacmd;
-char *invcmd;
-char *entcmd;
-char *statcmd;
-char *stat2cmd;
-char *yellcmd;
-char *yell2cmd;
-char *get2cmd;
-char *getcmd;
-char *reacmd;
-char *rea2cmd;
-char *vercmd;
-char *hlp2cmd;
-char *buycmd;
-char *castcmd;
-char *lcmd;
-char *lookcmd;
-char *acmd;
-char *atcmd;
-char *hlpcmd;
-char *cookcmd;
-char *hpcmd;
-char *foodcmd;
-char *expcmd;
-char *sackcmd;
-char *eqcmd;
-char *goldcmd;
-char *stat3cmd;
-char *clercmd;
-char *cleracmd;
-char *givecmd;
-char *spwncmd;
-char *usrcmd;
-char *suiccmd;
-char *fleecmd;
-char *usecmd;
-char *hlkcmd;
-char *olkcmd;
-char *llkcmd;
-char *blkcmd;
-char *lkrtcmd;
-char *delrmcmd;
-char *delplcmd;
+char *dropcmd;  /* Command word from DROPCMD */
+char *ridecmd;  /* Command word from RIDECMD */
+char *dbugcmd;  /* Command word from DBUGCMD */
+char *nummcmd;  /* Command word from NUMMCMD */
+char *wipecmd;  /* Command word from WIPECMD */
+char *wipacmd;  /* Command word from WIPACMD */
+char *warpcmd;  /* Command word from WARPCMD */
+char *shopcmd;  /* Command word from SHOPCMD */
+char *shopdcmd;  /* Command word from SHOPDCMD */
+char *showcmd;  /* Command word from SHOWCMD */
+char *editcmd;  /* Command word from EDITCMD */
+char *edmdcmd;  /* Command word from EDMDCMD */
+char *highcmd;  /* Command word from HIGHCMD */
+char *aacmd;  /* Command word from AACMD */
+char *invcmd;  /* Command word from INVCMD */
+char *entcmd;  /* Command word from ENTCMD */
+char *statcmd;  /* Command word from STATCMD */
+char *stat2cmd;  /* Command word from STAT2CMD */
+char *yellcmd;  /* Command word from YELLCMD */
+char *yell2cmd;  /* Command word from YELL2CMD */
+char *get2cmd;  /* Command word from GET2CMD */
+char *getcmd;  /* Command word from GETCMD */
+char *reacmd;  /* Command word from REACMD */
+char *rea2cmd;  /* Command word from REA2CMD */
+char *vercmd;  /* Command word from VERCMD */
+char *hlp2cmd;  /* Command word from HLP2CMD */
+char *buycmd;  /* Command word from BUYCMD */
+char *castcmd;  /* Command word from CASTCMD */
+char *lcmd;  /* Command word from LCMD */
+char *lookcmd;  /* Command word from LOOKCMD */
+char *acmd;  /* Command word from ACMD */
+char *atcmd;  /* Command word from ATCMD */
+char *hlpcmd;  /* Command word from HLPCMD */
+char *cookcmd;  /* Command word from COOKCMD */
+char *hpcmd;  /* Command word from HPCMD */
+char *foodcmd;  /* Command word from FOODCMD */
+char *expcmd;  /* Command word from EXPCMD */
+char *sackcmd;  /* Command word from SACKCMD */
+char *eqcmd;  /* Command word from EQCMD */
+char *goldcmd;  /* Command word from GOLDCMD */
+char *stat3cmd;  /* Command word from STAT3CMD */
+char *clercmd;  /* Command word from CLERCMD */
+char *cleracmd;  /* Command word from CLERACMD */
+char *givecmd;  /* Command word from GIVECMD */
+char *spwncmd;  /* Command word from SPWNCMD */
+char *usrcmd;  /* Command word from USRCMD */
+char *suiccmd;  /* Command word from SUICCMD */
+char *fleecmd;  /* Command word from FLEECMD */
+char *usecmd;  /* Command word from USECMD */
+char *hlkcmd;  /* Command word from HLKCMD */
+char *olkcmd;  /* Command word from OLKCMD */
+char *llkcmd;  /* Command word from LLKCMD */
+char *blkcmd;  /* Command word from BLKCMD */
+char *lkrtcmd;  /* Command word from LKRTCMD */
+char *delrmcmd;  /* Command word from DELRMCMD */
+char *delplcmd;  /* Command word from DELPLCMD */
 struct session *sessions;          /* one for each channel */
 struct session *session;           /* of the current user */
 struct monster monster;            /* the records read last */
-struct room room;
-struct help help;
-struct move move;
-struct spell spell;
-struct player player;
-struct shop shop;
-struct item item;
-struct locker locker;
+struct room room;  /* Working copy of the room record */
+struct help help;  /* Working copy of the help record */
+struct move move;  /* Working copy of the move record */
+struct spell spell;  /* Working copy of the spell record */
+struct player player;  /* Working copy of the player record */
+struct shop shop;  /* Working copy of the shop record */
+struct item item;  /* Working copy of the item record */
+struct locker locker;  /* Working copy of the locker record */
 
 /* Start-up: register the module, read the options, open the files. */
 void init__chrgame(void)
 {
      int i;
-     char *code;
+     char *code;  /* Operation code */
 
      stzcpy(&chrgame,gmdnam("CHRGAME.MDF"),25);
      chrstt=register_module(&chrgame);
@@ -267,7 +267,7 @@ void attack_task(int task)
 /* A line of input from a user in the game.  Nearly every substate is the number of the message shown last. */
 int play(void)
 {
-     unsigned users;
+     unsigned users;  /* Users */
      unsigned n;
 
      users=0;
@@ -800,7 +800,7 @@ void midnight(void)
 /* A command typed at the game prompt.  What is not a command is said aloud. */
 void play_command(void)
 {
-     int chan;
+     int chan;  /* Selected BBS channel */
 
      if (!is_stunned(usrnum)) {
           if (!sysop_command() && !item_command() && !walk_command() && !player_command() && !cast_command() && !misc_command() && !try_move()) {

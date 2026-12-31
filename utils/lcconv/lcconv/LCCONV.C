@@ -3,71 +3,72 @@
 #include "gcomm.h"
 
 struct newroom {
-     char key[9];
-     long number;
-     long exits[6];
-     char name[40];
-     char desc[321];
-     char okmsg[80];
-     char creator[30];
-     long warp;
-     int items[10];
-     int exitflg;
-     int minlvl;
-     int reqitem;
-     long shop;
-     char nomsg[80];
-     int mon[5];
-     char monnam[5][20];
-     int monhp[5];
-     char monoff[5];
-     char mondef[5];
-     long diags[4];
-     char moncls[5];
-     char class;
-     char anger[5];
-     int open;
-     int close;
-     char spare[1000-783];
+     char key[9];  /* +0x00 Record lookup key */
+     long number;  /* +0x09 Record identifier */
+     long exits[6];  /* +0x0D Destinations by direction */
+     char name[40];  /* +0x25 Display name */
+     char desc[321];  /* +0x4D Description shown to players */
+     char okmsg[80];  /* +0x18E Successful entry message */
+     char creator[30];  /* +0x1DE Author of the entry */
+     long warp;  /* +0x1FC Destination room for a warp */
+     int items[10];  /* +0x200 Item slots */
+     int exitflg;  /* +0x214 Exit property bits */
+     int minlvl;  /* +0x216 Minimum level for entry */
+     int reqitem;  /* +0x218 Item needed for entry */
+     long shop;  /* +0x21A Associated shop number */
+     char nomsg[80];  /* +0x21E Denied entry message */
+     int mon[5];  /* +0x26E Monster numbers by slot */
+     char monnam[5][20];  /* +0x278 Monster names by slot */
+     int monhp[5];  /* +0x2DC Remaining hit points by monster */
+     char monoff[5];  /* +0x2E6 Attack ratings by monster */
+     char mondef[5];  /* +0x2EB Defense ratings by monster */
+     long diags[4];  /* +0x2F0 Diagonal room connections */
+     char moncls[5];  /* +0x300 Monster classes by slot */
+     char class;  /* +0x305 Monster class for this room */
+     char anger[5];  /* +0x306 Hostility toward players */
+     int open;  /* +0x30B Opening time in DOS format */
+     int close;  /* +0x30D Closing time in DOS format */
+     char spare[1000-783];  /* +0x30F Reserved space in the layout */
 };
 
 struct oldroom {
-     char key[6];
-     int number;
-     int exits[6];
-     char name[40];
-     char desc[401];
-     char creator[30];
-     int warp;
-     int items[10];
-     int exitflg;
-     int minlvl;
-     int reqitem;
-     int shop;
-     char nomsg[80];
-     int mon[5];
-     char monnam[5][20];
-     int monhp[5];
-     char monoff[5];
-     char mondef[5];
-     int diags[4];
-     char moncls[5];
-     char class;
-     char anger[5];
-     int open;
-     int close;
-     char spare[2030-754];
+     char key[6];  /* +0x00 Record lookup key */
+     int number;  /* +0x06 Record identifier */
+     int exits[6];  /* +0x08 Destinations by direction */
+     char name[40];  /* +0x14 Display name */
+     char desc[401];  /* +0x3C Description shown to players */
+     char creator[30];  /* +0x1CD Author of the entry */
+     int warp;  /* +0x1EB Destination room for a warp */
+     int items[10];  /* +0x1ED Item slots */
+     int exitflg;  /* +0x201 Exit property bits */
+     int minlvl;  /* +0x203 Minimum level for entry */
+     int reqitem;  /* +0x205 Item needed for entry */
+     int shop;  /* +0x207 Associated shop number */
+     char nomsg[80];  /* +0x209 Denied entry message */
+     int mon[5];  /* +0x259 Monster numbers by slot */
+     char monnam[5][20];  /* +0x263 Monster names by slot */
+     int monhp[5];  /* +0x2C7 Remaining hit points by monster */
+     char monoff[5];  /* +0x2D1 Attack ratings by monster */
+     char mondef[5];  /* +0x2D6 Defense ratings by monster */
+     int diags[4];  /* +0x2DB Diagonal room connections */
+     char moncls[5];  /* +0x2E3 Monster classes by slot */
+     char class;  /* +0x2E8 Monster class for this room */
+     char anger[5];  /* +0x2E9 Hostility toward players */
+     int open;  /* +0x2EE Opening time in DOS format */
+     int close;  /* +0x2F0 Closing time in DOS format */
+     char spare[2030-754];  /* +0x2F2 Reserved space in the layout */
 };
 
-BTVFILE *gamebb,*roombb;
-struct oldroom oldroom;
-struct newroom newroom;
+BTVFILE *gamebb,*roombb;  /* Source and destination database handles */
+struct oldroom oldroom;  /* Working copy of the oldroom record */
+struct newroom newroom;  /* Working copy of the newroom record */
 
+/* Move room records from the game database into the separate room file. */
 void
 main(void)
 {
      int i,n=2;
-     char answer[10];
+     char answer[10];  /* Reply to the current prompt */
 
      gamebb=opnbtv("CHRGAME.DAT",2030);
      roombb=opnbtv("CHRROOM.DAT",1000);

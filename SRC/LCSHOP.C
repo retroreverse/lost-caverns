@@ -6,11 +6,12 @@
 #include "chrgame.h"
 #include "lc.h"
 
+/* Process a transaction at a bank or shop. */
 void shopping(void)
 {
-     int place;
-     long amount;
-     unsigned slot;
+     int place;  /* Place */
+     long amount;  /* Quantity being transferred */
+     unsigned slot;  /* Selected table position */
 
      switch (usrptr->substt) {
      case BANKSW:
@@ -202,6 +203,7 @@ void shopping(void)
      output(usrnum);
 }
 
+/* Fetch the shop record. */
 int load_shop(void)
 {
      char i;
@@ -225,6 +227,7 @@ int load_shop(void)
      }
 }
 
+/* Display the shop's offerings. */
 void show_shop(void)
 {
      int i;

@@ -8,11 +8,13 @@
 
 struct score score;                /* not in LC.H: declared there, its own file would come out differently */
 
+/* Open the high score database. */
 void open_scores(void)
 {
      highbb=opnbtv("CHRHIGH.DAT",sizeof(struct score));
 }
 
+/* Record the player's current score. */
 void save_score(void)
 {
      setbtv(highbb);
@@ -30,6 +32,7 @@ void save_score(void)
      rstbtv();
 }
 
+/* Remove the player's score entry. */
 void delete_score(char *userid)
 {
      setbtv(highbb);
@@ -39,6 +42,7 @@ void delete_score(char *userid)
      rstbtv();
 }
 
+/* Display the standings in score order. */
 void show_scores(void)
 {
      int i;
@@ -62,6 +66,7 @@ void show_scores(void)
      output(usrnum);
 }
 
+/* Release the high score database. */
 void close_scores(void)
 {
      clsbtv(highbb);

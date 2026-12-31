@@ -6,9 +6,10 @@
 #include "chrgame.h"
 #include "lc.h"
 
+/* Roll and initialize a new character. */
 void create_character(void)
 {
-     unsigned value;
+     unsigned value;  /* Numeric value being processed */
 
      switch (usrptr->substt) {
      case SUICASK:
@@ -102,7 +103,7 @@ void create_character(void)
 /* Verbose, whisper, help, yell, look, suicide and the statistics. */
 int player_command(void)
 {
-     int chan;
+     int chan;  /* Selected BBS channel */
 
      if (margc == 1 && sameas(margv[0],vercmd)) {
           VDA->flags^=P_VERBOSE;
@@ -169,8 +170,8 @@ int player_command(void)
 /* "/name text" or "//channel text". */
 void whisper(char *name,int word)
 {
-     int found;
-     char *text;
+     int found;  /* Matching entry located */
+     char *text;  /* Message contents */
 
      if (margv[0][1] == '/') {
           othusn=atol(&margv[0][2]);
@@ -212,6 +213,7 @@ void whisper(char *name,int word)
      }
 }
 
+/* List the players currently in the game. */
 void list_players(void)
 {
      int saved;

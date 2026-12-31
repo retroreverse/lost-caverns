@@ -6,6 +6,7 @@
 #include "chrgame.h"
 #include "lc.h"
 
+/* Dispatch the player's locker command. */
 int locker_command(void)
 {
      int i;
@@ -104,6 +105,7 @@ int locker_command(void)
      return(1);
 }
 
+/* Process a reply to the locker prompt. */
 void locker_input(void)
 {
      switch (usrptr->substt) {
@@ -152,6 +154,7 @@ void locker_input(void)
      }
 }
 
+/* Move an item from the sack into storage. */
 void put_item(int slot,int number)
 {
      if (VDA->sack[slot-1]) {
@@ -173,6 +176,7 @@ void put_item(int slot,int number)
      }
 }
 
+/* Transfer a stored item to the player's sack. */
 void get_item(int slot,int number)
 {
      setbtv(gamebb);
@@ -194,6 +198,7 @@ void get_item(int slot,int number)
      rstbtv();
 }
 
+/* Withdraw gold from the locker. */
 void get_gold(int amount,int number)
 {
      setbtv(gamebb);
@@ -220,6 +225,7 @@ void get_gold(int amount,int number)
      rstbtv();
 }
 
+/* Withdraw food from the locker. */
 void get_food(int amount,int number)
 {
      setbtv(gamebb);
@@ -246,6 +252,7 @@ void get_food(int amount,int number)
      rstbtv();
 }
 
+/* Deposit gold in the locker. */
 void put_gold(int amount,int number)
 {
      setbtv(gamebb);
@@ -272,6 +279,7 @@ void put_gold(int amount,int number)
      rstbtv();
 }
 
+/* Deposit food in the locker. */
 void put_food(int amount,int number)
 {
      setbtv(gamebb);
@@ -298,6 +306,7 @@ void put_food(int amount,int number)
      rstbtv();
 }
 
+/* Find an empty item slot in the locker. */
 int free_locker_slot(void)
 {
      int i;
@@ -323,6 +332,7 @@ int free_sack_slot(void)
      return(-1);
 }
 
+/* Set up a new locker for the player. */
 void buy_locker(int kind)
 {
      int i;
@@ -359,6 +369,7 @@ void buy_locker(int kind)
      rstbtv();
 }
 
+/* Charge the rent due on stored goods. */
 void collect_rent(void)
 {
      int i;
