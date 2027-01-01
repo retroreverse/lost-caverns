@@ -1,0 +1,3 @@
+LIBRARY CHRGAME
+EXPORTS
+    _init__chrgame @1

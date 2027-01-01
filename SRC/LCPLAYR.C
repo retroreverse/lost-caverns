@@ -144,7 +144,11 @@ int in_room(int chan,long number)
 /* In the game and at the game prompt. */
 int is_playing(int chan)
 {
+#ifdef GCWINNT
+     if (in_game(chan) && usroff(chan)->substt == GAMPRM) {
+#else
      if (in_game(chan) && user[chan].substt == GAMPRM) {
+#endif
           return(1);
      }
      return(0);
@@ -153,7 +157,11 @@ int is_playing(int chan)
 /* Test whether the user is in the game. */
 int in_game(int chan)
 {
+#ifdef GCWINNT
+     if (chan >= 0 && nterms > chan && usroff(chan)->state == chrstt) {
+#else
      if (chan >= 0 && nterms > chan && user[chan].state == chrstt) {
+#endif
           return(1);
      }
      return(0);

@@ -369,7 +369,7 @@ char *help_key(void)
 }
 
 /* Finish editing a help record. */
-int help_edited(int quit)
+LC_INT help_edited(LC_INT quit)
 {
      setmbk(gamemb);
      usrptr->state=chrstt;

@@ -3,19 +3,31 @@
 /* ---- records of CHRMMI.DAT: monsters, moves, items, shops, spells and lockers, told apart by the
         first character of the key ---- */
 
+#ifdef GCWINNT
+#ifndef LEVEL3
+#define LEVEL3 0
+#endif
+typedef short LC_INT;
+typedef unsigned short LC_UINT;
+#pragma option -a1
+#else
+typedef int LC_INT;
+typedef unsigned LC_UINT;
+#endif
+
 struct locker {
      char key[11];                 /* +0x00 "L" and the number                   */
      long gold;                    /* +0x0B locker 1: the highest number in use  */
      long food;  /* +0x0F Food reserves */
-     int items[100];  /* +0x13 Item slots */
-     int combo1;  /* +0xDB First combination number */
-     int combo2;  /* +0xDD Second combination number */
-     int combo3;  /* +0xDF Third combination number */
+     LC_INT items[100];  /* +0x13 Item slots */
+     LC_INT combo1;  /* +0xDB First combination number */
+     LC_INT combo2;  /* +0xDD Second combination number */
+     LC_INT combo3;  /* +0xDF Third combination number */
      char userid[30];  /* +0xE1 BBS account identifier */
      long unused;  /* +0xFF Reserved space in the layout */
      char locked;  /* +0x103 Locker access state */
      long room;  /* +0x104 Room number */
-     int size;  /* +0x108 Storage capacity */
+     LC_INT size;  /* +0x108 Storage capacity */
      long maxgold;  /* +0x10A Gold storage limit */
      long maxfood;  /* +0x10E Food storage limit */
      char spare[233];  /* +0x112 Reserved space in the layout */
@@ -23,8 +35,8 @@ struct locker {
 
 struct item {
      char key[11];                 /* +0x00 "I" and the number                   */
-     unsigned number;  /* +0x0B Record identifier */
-     int body;                     /* +0x0D where it is worn: index of kinds[]   */
+     LC_UINT number;  /* +0x0B Record identifier */
+     LC_INT body;                     /* +0x0D where it is worn: index of kinds[]   */
      char desc[401];  /* +0x0F Description shown to players */
      char offense;  /* +0x1A0 Attack rating */
      char defense;  /* +0x1A1 Defense rating */
@@ -32,22 +44,22 @@ struct item {
      char name[30];  /* +0x1A3 Display name */
      char level;                   /* +0x1C1 needed to wear it                    */
      char energy;                  /* +0x1C2 used up by each blow                 */
-     int breaks;                   /* +0x1C3 chance to break, of 1000             */
-     int flags;                    /* +0x1C5 IT_...                               */
+     LC_INT breaks;                   /* +0x1C3 chance to break, of 1000             */
+     LC_INT flags;                    /* +0x1C5 IT_...                               */
      char spell[11];               /* +0x1C7 what it does when used               */
      char spare[39];  /* +0x1D2 Reserved space in the layout */
 };
 
 struct shop {
      char key[11];                 /* +0x00 "S" and the number                   */
-     int number;                   /* +0x0B room number + 10                     */
+     LC_INT number;                   /* +0x0B room number + 10                     */
      char name[40];  /* +0x0D Display name */
-     int items[10];  /* +0x35 Item slots */
-     int buy[10];                  /* +0x49 prices; 0: not for sale              */
+     LC_INT items[10];  /* +0x35 Item slots */
+     LC_INT buy[10];                  /* +0x49 prices; 0: not for sale              */
      char qty[10];  /* +0x5D Requested quantity */
-     int unused1;  /* +0x67 Reserved space in the layout */
-     int unused2;  /* +0x69 Reserved space in the layout */
-     int sell[10];                 /* +0x6B prices; 0: the shop does not want it */
+     LC_INT unused1;  /* +0x67 Reserved space in the layout */
+     LC_INT unused2;  /* +0x69 Reserved space in the layout */
+     LC_INT sell[10];                 /* +0x6B prices; 0: the shop does not want it */
      char spare[378];  /* +0x7F Reserved space in the layout */
 };
 
@@ -55,7 +67,7 @@ struct spell {
      char key[12];                 /* +0x00 "2" and the name                     */
      char level;  /* +0x0C Required character level */
      char energy;  /* +0x0D Available energy */
-     int items[8];                 /* +0x0E items needed                         */
+     LC_INT items[8];                 /* +0x0E items needed                         */
      char consumed;                /* +0x1E a bit for each item that is used up  */
      char success[80];  /* +0x1F Chance of a successful move */
      char failure[110];  /* +0x6F Failure message */
@@ -70,11 +82,11 @@ struct move {
      char key[12];                 /* +0x00 "1" and the name                     */
      char level;  /* +0x0C Required character level */
      char success;  /* +0x0D Chance of a successful move */
-     int damage;  /* +0x0E Encoded damage roll */
+     LC_INT damage;  /* +0x0E Encoded damage roll */
      char hit[80];  /* +0x10 Message on a successful move */
      char miss[80];  /* +0x60 Message on a failed move */
      char creator[30];  /* +0xB0 Author of the entry */
-     int energy;  /* +0xCE Available energy */
+     LC_INT energy;  /* +0xCE Available energy */
      long races;  /* +0xD0 Eligible race mask */
      long classes;  /* +0xD4 Eligible class mask */
      char spell[11];  /* +0xD8 Associated spell key */
@@ -83,15 +95,15 @@ struct move {
 
 struct monster {
      char key[11];                 /* +0x00 "M", class and number; "M", class and "CLASS" counts a class; "MONSTERS" */
-     int number;  /* +0x0B Record identifier */
+     LC_INT number;  /* +0x0B Record identifier */
      char name[20];  /* +0x0D Display name */
      char desc[401];  /* +0x21 Description shown to players */
-     int maxhp;                    /* +0x1B2 "...CLASS": monsters in the class; "MONSTERS": monsters in all rooms */
-     int minhp;                    /* +0x1B4 "MONSTERS": number of classes        */
-     int gold;  /* +0x1B6 Gold balance */
+     LC_INT maxhp;                    /* +0x1B2 "...CLASS": monsters in the class; "MONSTERS": monsters in all rooms */
+     LC_INT minhp;                    /* +0x1B4 "MONSTERS": number of classes        */
+     LC_INT gold;  /* +0x1B6 Gold balance */
      char offense;                 /* +0x1B8 a dice code, see roll_dice()         */
      char defense;  /* +0x1B9 Defense rating */
-     int items[10];                /* +0x1BA what it may leave behind             */
+     LC_INT items[10];                /* +0x1BA what it may leave behind             */
      char chance[10];              /* +0x1CE of 100, for each item                */
      char class;                   /* +0x1D8 class of the rooms it lives in       */
      char most;                    /* +0x1D9 most monsters in the room            */
@@ -107,9 +119,9 @@ struct monster {
 struct player {                    /* CHRPLYR.DAT                          */
      char userid[30];  /* +0x00 BBS account identifier */
      char spare1[4];  /* +0x1E Reserved space in the layout */
-     int body[10];  /* +0x22 Equipment by body slot */
-     int sack[20];  /* +0x36 Item numbers carried in the pack */
-     int flags;  /* +0x5E Packed option bits */
+     LC_INT body[10];  /* +0x22 Equipment by body slot */
+     LC_INT sack[20];  /* +0x36 Item numbers carried in the pack */
+     LC_INT flags;  /* +0x5E Packed option bits */
      char race;  /* +0x60 Character race */
      char class;  /* +0x61 Character class */
      char sex;  /* +0x62 Character sex */
@@ -127,18 +139,18 @@ struct player {                    /* CHRPLYR.DAT                          */
      long gold;  /* +0x74 Gold balance */
      long unused;  /* +0x78 Reserved space in the layout */
      long food;  /* +0x7C Food reserves */
-     int hp;  /* +0x80 Current hit points */
+     LC_INT hp;  /* +0x80 Current hit points */
      char name[30];  /* +0x82 Display name */
-     int maxhp;  /* +0xA0 Hit point ceiling */
-     int energy;  /* +0xA2 Available energy */
+     LC_INT maxhp;  /* +0xA0 Hit point ceiling */
+     LC_INT energy;  /* +0xA2 Available energy */
      char off[10];  /* +0xA4 Attack modifiers by slot */
      char def[10];  /* +0xAE Defense modifiers by slot */
      char wgt[10];  /* +0xB8 Weight by equipment slot */
      char eng[10];  /* +0xC2 Energy costs by slot */
      char spare2[3];  /* +0xCC Reserved space in the layout */
-     int breaks[10];  /* +0xCF Chance of equipment breaking */
+     LC_INT breaks[10];  /* +0xCF Chance of equipment breaking */
      long room;  /* +0xE3 Room number */
-     int deaths;  /* +0xE7 Recorded death count */
+     LC_INT deaths;  /* +0xE7 Recorded death count */
      char prompt;  /* +0xE9 Prompt selection */
      char spare3[1823];  /* +0xEA Reserved space in the layout */
 };
@@ -165,29 +177,29 @@ struct room {                      /* CHRROOM.DAT                          */
      char okmsg[80];               /* +0x18E shown when the way is free           */
      char creator[30];  /* +0x1DE Author of the entry */
      long warp;                    /* +0x1FC the room it sends players to         */
-     int items[10];  /* +0x200 Item slots */
-     int exitflg;                  /* +0x214 HIDDEN() and EXIT_WARP               */
-     int minlvl;  /* +0x216 Minimum level for entry */
-     int reqitem;  /* +0x218 Item needed for entry */
+     LC_INT items[10];  /* +0x200 Item slots */
+     LC_INT exitflg;                  /* +0x214 HIDDEN() and EXIT_WARP               */
+     LC_INT minlvl;  /* +0x216 Minimum level for entry */
+     LC_INT reqitem;  /* +0x218 Item needed for entry */
      long shop;                    /* +0x21A 0 none, 1 bank, 10 and up a shop     */
      char nomsg[80];               /* +0x21E shown when the player may not go in  */
-     unsigned mon[5];  /* +0x26E Monster numbers by slot */
+     LC_UINT mon[5];  /* +0x26E Monster numbers by slot */
      char monnam[5][20];  /* +0x278 Monster names by slot */
-     int monhp[5];  /* +0x2DC Remaining hit points by monster */
+     LC_INT monhp[5];  /* +0x2DC Remaining hit points by monster */
      char monoff[5];  /* +0x2E6 Attack ratings by monster */
      char mondef[5];  /* +0x2EB Defense ratings by monster */
      long diags[4];                /* +0x2F0 ne nw se sw                          */
      char moncls[5];  /* +0x300 Monster classes by slot */
      char class;                   /* +0x305 monsters of this class appear        */
      char anger[5];  /* +0x306 Hostility toward players */
-     int open;                     /* +0x30B DOS times                            */
-     int close;  /* +0x30D Closing time in DOS format */
-     int gold;  /* +0x30F Gold balance */
-     int flags;                    /* +0x311 RM_...                               */
+     LC_INT open;                     /* +0x30B DOS times                            */
+     LC_INT close;  /* +0x30D Closing time in DOS format */
+     LC_INT gold;  /* +0x30F Gold balance */
+     LC_INT flags;                    /* +0x311 RM_...                               */
      char monspl[5][11];  /* +0x313 Monster spells by slot */
-     int monitm[5][10];  /* +0x34A Items held by each monster */
-     int food;  /* +0x3AE Food reserves */
-     int mongld[5];                /* +0x3B0 written with the index + 1           */
+     LC_INT monitm[5][10];  /* +0x34A Items held by each monster */
+     LC_INT food;  /* +0x3AE Food reserves */
+     LC_INT mongld[5];                /* +0x3B0 written with the index + 1           */
      char spare[47];  /* +0x3BA Reserved space in the layout */
 };
 
@@ -197,7 +209,7 @@ struct score {                     /* CHRHIGH.DAT                          */
      char level;  /* +0x47 Character level */
      long exp;  /* +0x48 Accumulated experience */
      char name[30];  /* +0x4C Display name */
-     int deaths;  /* +0x6A Recorded death count */
+     LC_INT deaths;  /* +0x6A Recorded death count */
      char spare[399];  /* +0x6C Reserved space in the layout */
 };
 
@@ -205,7 +217,7 @@ struct score {                     /* CHRHIGH.DAT                          */
 
 struct session {                   /* one for each channel                 */
      long flags;                   /* +0x00 S_...                                */
-     int slot;                     /* +0x04 item of the spell being edited       */
+     LC_INT slot;                     /* +0x04 item of the spell being edited       */
      char topic[30];               /* +0x06 key of the last record listed        */
 };
 
@@ -217,15 +229,15 @@ struct chrvda {                    /* a player in the game                 */
      char okmsg[80];  /* +0x185 Successful entry message */
      char creator[30];  /* +0x1D5 Author of the entry */
      long warp;  /* +0x1F3 Destination room for a warp */
-     int items[10];  /* +0x1F7 Item slots */
-     int exitflg;  /* +0x20B Exit property bits */
-     int minlvl;  /* +0x20D Minimum level for entry */
-     int reqitem;  /* +0x20F Item needed for entry */
+     LC_INT items[10];  /* +0x1F7 Item slots */
+     LC_INT exitflg;  /* +0x20B Exit property bits */
+     LC_INT minlvl;  /* +0x20D Minimum level for entry */
+     LC_INT reqitem;  /* +0x20F Item needed for entry */
      long shop;  /* +0x211 Associated shop number */
      char nomsg[80];  /* +0x215 Denied entry message */
-     int mon[5];  /* +0x265 Monster numbers by slot */
+     LC_INT mon[5];  /* +0x265 Monster numbers by slot */
      char monnam[5][20];  /* +0x26F Monster names by slot */
-     int monhp[5];  /* +0x2D3 Remaining hit points by monster */
+     LC_INT monhp[5];  /* +0x2D3 Remaining hit points by monster */
      char monoff[5];  /* +0x2DD Attack ratings by monster */
      char mondef[5];  /* +0x2E2 Defense ratings by monster */
      long diags[4];  /* +0x2E7 Diagonal room connections */
@@ -233,19 +245,19 @@ struct chrvda {                    /* a player in the game                 */
      char rmclass;  /* +0x2FC Room class number */
      char anger[5];  /* +0x2FD Hostility toward players */
      char monspl[5][11];  /* +0x302 Monster spells by slot */
-     int monitm[5][10];  /* +0x339 Items held by each monster */
-     int mongld[5];  /* +0x39D Gold held by each monster */
-     int open;  /* +0x3A7 Opening time in DOS format */
-     int close;  /* +0x3A9 Closing time in DOS format */
-     int rmgold;  /* +0x3AB Gold on the floor */
-     int rmfood;  /* +0x3AD Food on the floor */
-     int rmflags;  /* +0x3AF Room property bits */
+     LC_INT monitm[5][10];  /* +0x339 Items held by each monster */
+     LC_INT mongld[5];  /* +0x39D Gold held by each monster */
+     LC_INT open;  /* +0x3A7 Opening time in DOS format */
+     LC_INT close;  /* +0x3A9 Closing time in DOS format */
+     LC_INT rmgold;  /* +0x3AB Gold on the floor */
+     LC_INT rmfood;  /* +0x3AD Food on the floor */
+     LC_INT rmflags;  /* +0x3AF Room property bits */
      long lastroom;  /* +0x3B1 Previous room number */
      char unused1[20];  /* +0x3B5 Reserved space in the layout */
-     int body[10];                 /* +0x3C9 items worn                           */
-     int armor;  /* +0x3DD Combined armor rating */
-     unsigned sack[20];  /* +0x3DF Item numbers carried in the pack */
-     int flags;                    /* +0x407 P_...                                */
+     LC_INT body[10];                 /* +0x3C9 items worn                           */
+     LC_INT armor;  /* +0x3DD Combined armor rating */
+     LC_UINT sack[20];  /* +0x3DF Item numbers carried in the pack */
+     LC_INT flags;                    /* +0x407 P_...                                */
      char race;  /* +0x409 Character race */
      char class;  /* +0x40A Character class */
      char sex;  /* +0x40B Character sex */
@@ -263,10 +275,10 @@ struct chrvda {                    /* a player in the game                 */
      long unused2;  /* +0x41D Reserved space in the layout */
      long food;  /* +0x421 Food reserves */
      long gold;  /* +0x425 Gold balance */
-     int hp;  /* +0x429 Current hit points */
+     LC_INT hp;  /* +0x429 Current hit points */
      char name[30];  /* +0x42B Display name */
-     int maxhp;  /* +0x449 Hit point ceiling */
-     int energy;  /* +0x44B Available energy */
+     LC_INT maxhp;  /* +0x449 Hit point ceiling */
+     LC_INT energy;  /* +0x44B Available energy */
      char off[10];                 /* +0x44D of the items worn                    */
      char def[10];  /* +0x457 Defense modifiers by slot */
      char wgt[10];  /* +0x461 Weight by equipment slot */
@@ -276,21 +288,21 @@ struct chrvda {                    /* a player in the game                 */
      char blind;  /* +0x477 Remaining blindness time */
      char deaf;  /* +0x478 Remaining deafness time */
      char speed;                   /* +0x479 rooms walked lately                  */
-     int shpitem[10];  /* +0x47A Shop item numbers */
-     int shpbuy[10];  /* +0x48E Shop purchase prices */
-     int shpsell[10];  /* +0x4A2 Shop sale prices */
+     LC_INT shpitem[10];  /* +0x47A Shop item numbers */
+     LC_INT shpbuy[10];  /* +0x48E Shop purchase prices */
+     LC_INT shpsell[10];  /* +0x4A2 Shop sale prices */
      char shpqty[10];  /* +0x4B6 Shop stock quantities */
      char shpname[40];  /* +0x4C0 Shop display name */
      char slot;                    /* +0x4E8 item chosen in the shop              */
-     int shpunused1;  /* +0x4E9 Shpunused1 */
-     int shpunused2;  /* +0x4EB Shpunused2 */
-     int breaks[10];  /* +0x4ED Chance of equipment breaking */
+     LC_INT shpunused1;  /* +0x4E9 Shpunused1 */
+     LC_INT shpunused2;  /* +0x4EB Shpunused2 */
+     LC_INT breaks[10];  /* +0x4ED Chance of equipment breaking */
      char target;                  /* +0x501 monster attacked last                */
      char queue[16];               /* +0x502 attacks waiting, 1-5                 */
      char dir;                     /* +0x512 1-10: n s e w up down ne nw se sw    */
      char temper;                  /* +0x513 attracts monsters                    */
      char stunned;  /* +0x514 Remaining stun time */
-     int deaths;  /* +0x515 Recorded death count */
+     LC_INT deaths;  /* +0x515 Recorded death count */
      char prompt;                  /* +0x517 style of the prompt, 0-5             */
      char unused3[2];  /* +0x518 Reserved space in the layout */
      char prompted;                /* +0x51A 1: the prompt was the last output    */
@@ -304,7 +316,7 @@ struct itmvda {                    /* the same area in the item editor     */
      char other2[271];  /* +0x1F3 Editor slot 2, purpose unconfirmed */
      char spell[11];  /* +0x302 Associated spell key */
      char other3[250];  /* +0x30D Editor slot 3, purpose unconfirmed */
-     int flags;                    /* +0x407 P_EDITING                            */
+     LC_INT flags;                    /* +0x407 P_EDITING                            */
      char offense;  /* +0x409 Attack rating */
      char defense;  /* +0x40A Defense rating */
      char other4;  /* +0x40B Editor slot 4, purpose unconfirmed */
@@ -315,20 +327,20 @@ struct itmvda {                    /* the same area in the item editor     */
      char other5[17];  /* +0x410 Editor slot 5, purpose unconfirmed */
      long uses;                    /* +0x421 IT_...                               */
      char other6[4];  /* +0x425 Editor slot 6, purpose unconfirmed */
-     int breaks;  /* +0x429 Chance of equipment breaking */
+     LC_INT breaks;  /* +0x429 Chance of equipment breaking */
 };
 
 struct monvda {                    /* the same area in the monster editor  */
      char other1[68];  /* +0x00 Editor slot 1, purpose unconfirmed */
      char desc[401];  /* +0x44 Description shown to players */
      char other2[144];  /* +0x1D5 Editor slot 2, purpose unconfirmed */
-     int number;  /* +0x265 Record identifier */
+     LC_INT number;  /* +0x265 Record identifier */
      char other3[8];  /* +0x267 Editor slot 3, purpose unconfirmed */
      char name[20];  /* +0x26F Display name */
      char other4[80];  /* +0x283 Editor slot 4, purpose unconfirmed */
-     int maxhp;  /* +0x2D3 Hit point ceiling */
-     int minhp;  /* +0x2D5 Minimum starting hit points */
-     int gold;  /* +0x2D7 Gold balance */
+     LC_INT maxhp;  /* +0x2D3 Hit point ceiling */
+     LC_INT minhp;  /* +0x2D5 Minimum starting hit points */
+     LC_INT gold;  /* +0x2D7 Gold balance */
      char other5[4];  /* +0x2D9 Editor slot 5, purpose unconfirmed */
      char offense;  /* +0x2DD Attack rating */
      char class;  /* +0x2DE Character class */
@@ -341,7 +353,7 @@ struct monvda {                    /* the same area in the monster editor  */
      char other7[29];  /* +0x2E5 Editor slot 7, purpose unconfirmed */
      char spell[11];  /* +0x302 Associated spell key */
      char other8[210];  /* +0x30D Editor slot 8, purpose unconfirmed */
-     int items[10];  /* +0x3DF Item slots */
+     LC_INT items[10];  /* +0x3DF Item slots */
      char other9[91];  /* +0x3F3 Editor slot 9, purpose unconfirmed */
      char shownclass;              /* +0x44E never set, but shown as the class    */
      char other10[103];  /* +0x44F Editor slot 10, purpose unconfirmed */
@@ -350,6 +362,10 @@ struct monvda {                    /* the same area in the monster editor  */
      char slot;                    /* +0x4E8 item being edited                    */
      char other12[126];  /* +0x4E9 Editor slot 12, purpose unconfirmed */
 };
+
+#ifdef GCWINNT
+#pragma option -a.
+#endif
 
 #define VDA ((struct chrvda *)vdaptr)
 #define MOVV ((struct move *)vdaptr)
@@ -404,9 +420,9 @@ struct monvda {                    /* the same area in the monster editor  */
 
 /* CHRGAME.C */
 void EXPORT init__chrgame(void);
-int login_message(void);
+LC_INT login_message(void);
 void attack_task(int task);
-int play(void);
+LC_INT play(void);
 void hang_up(void);
 void midnight(void);
 void play_command(void);
@@ -464,9 +480,9 @@ void make_actcode(void);
 int licensed_users(void);
 void shut_down(void);
 void delete_account(char *userid);
-int new_room_edited(int quit);
-int monster_edited(int quit);
-int item_edited(int quit);
+LC_INT new_room_edited(LC_INT quit);
+LC_INT monster_edited(LC_INT quit);
+LC_INT item_edited(LC_INT quit);
 void add_room(char class);
 void update_room(void);
 void save_room(void);
@@ -714,7 +730,7 @@ int opposite(int dir);
 int direction_to(long number);
 void edit_exits(void);
 void warp(void);
-int room_edited(int quit);
+LC_INT room_edited(LC_INT quit);
 int load_room(void);
 void enter_room(void);
 
@@ -754,7 +770,7 @@ void list_all_help(void);
 int show_keyword(char *key);
 int room_keyword(void);
 char *help_key(void);
-int help_edited(int quit);
+LC_INT help_edited(LC_INT quit);
 
 /* LCLOCK.C */
 int locker_command(void);
@@ -783,7 +799,11 @@ extern struct btvblk *highbb;  /* Score database */
 extern struct btvblk *roombb;  /* Room database */
 extern struct btvblk *plyrbb;  /* Character database */
 extern struct btvblk *helpbb;  /* Help database */
+#ifdef GCWINNT
+extern HMCVFILE gamemb;  /* Game message file */
+#else
 extern FILE *gamemb;  /* Game message file */
+#endif
 extern char actcode[11];  /* Activation text buffer */
 extern char regist;  /* Module registration state */
 extern unsigned highitem;  /* Highest assigned item number */

@@ -218,13 +218,20 @@ void list_players(void)
 {
      int saved;
 
+#ifndef GCWINNT
      othusp=user;
+#endif
      saved=usrnum;
      prfmsg(LSTHDR);
      for (othusn=0 ; othusn < nterms ; othusn++) {
           othuap=uacoff(othusn);
+#ifdef GCWINNT
+          othusp=usroff(othusn);
+          switch (othusp->usrcls) {
+#else
           othexp=extoff(othusn);
           switch (othusp->class) {
+#endif
           case VACANT:
           case ONLINE:
           case SUPIPG:
@@ -235,7 +242,9 @@ void list_players(void)
                     prfmsg(GAMLST);
                }
           }
+#ifndef GCWINNT
           othusp++;
+#endif
      }
      prfmsg(LSTEND);
      curusr(saved);

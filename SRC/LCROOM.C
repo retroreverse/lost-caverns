@@ -156,7 +156,11 @@ void create_first_room(void)
 /* Describe the room to the caller. */
 void look_at_room(long number)
 {
+#ifdef GCWINNT
+     othusp=usroff(0);
+#else
      othusp=user;
+#endif
      setbtv(roombb);
      setmbk(gamemb);
      if (!regist && number > 30) {
@@ -672,7 +676,7 @@ void warp(void)
 }
 
 /* Finish editing the room. */
-int room_edited(int quit)
+LC_INT room_edited(LC_INT quit)
 {
      usrptr->state=chrstt;
      if (quit != 256) {
@@ -707,7 +711,11 @@ void enter_room(void)
      int exists;  /* Presence of each required file */
 
      i=0;
+#ifdef GCWINNT
+     othusp=usroff(0);
+#else
      othusp=user;
+#endif
      setmbk(gamemb);
      exists=load_room();
      if (room.number == 1 || (VDA->flags&P_OVERRIDE)) {

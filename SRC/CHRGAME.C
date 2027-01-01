@@ -29,7 +29,11 @@ struct btvblk *highbb=0;           /* CHRHIGH.DAT */
 struct btvblk *roombb=0;           /* CHRROOM.DAT */
 struct btvblk *plyrbb=0;           /* CHRPLYR.DAT */
 struct btvblk *helpbb=0;           /* CHRGHLP.DAT */
+#ifdef GCWINNT
+HMCVFILE gamemb=0;  /* Game message file */
+#else
 FILE *gamemb=0;  /* Game message file */
+#endif
 char actcode[11]={0};              /* made by make_actcode() */
 char regist;                       /* 1: registered */
 unsigned highitem;                 /* highest item number */
@@ -244,7 +248,7 @@ void init__chrgame(void)
 }
 
 /* Shown when a user logs on, if the sysop wants it. */
-int login_message(void)
+LC_INT login_message(void)
 {
      setmbk(gamemb);
      if (sholon != 0) {
@@ -265,7 +269,7 @@ void attack_task(int task)
 }
 
 /* A line of input from a user in the game.  Nearly every substate is the number of the message shown last. */
-int play(void)
+LC_INT play(void)
 {
      unsigned users;  /* Users */
      unsigned n;
@@ -276,7 +280,11 @@ int play(void)
      switch (usrptr->substt) {
      case LEVEL3:
           for (n=1 ; nterms > n ; n++) {
+#ifdef GCWINNT
+               if (usroff(n)->state == chrstt) {
+#else
                if (user[n].state == chrstt) {
+#endif
                     users++;
                }
           }

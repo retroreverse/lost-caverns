@@ -83,7 +83,12 @@ int find_player_word(int *chan,int word)
           }
      }
      rstrin();
+#ifdef GCWINNT
+     for (othusn=0 ; othusn < nterms ; othusn++) {
+          othusp=usroff(othusn);
+#else
      for (othusp=user,othusn=0 ; othusn < nterms ; othusn++,othusp++) {
+#endif
           if (sameto(margv[word],VDP(othusn)->name) && in_room(othusn,VDA->room) && usrnum != othusn) {
                found++;
                *chan=othusn;
@@ -167,7 +172,12 @@ int match_name(char *name,int scope,int exact)
      int last;  /* Last */
 
      count=0;
+#ifdef GCWINNT
+     for (othusn=0 ; othusn < nterms ; othusn++) {
+          othusp=usroff(othusn);
+#else
      for (othusn=0,othusp=user ; othusn < nterms ; othusn++,othusp++) {
+#endif
           othuap=uacoff(othusn);
           switch (scope) {
           case 2:
@@ -179,7 +189,11 @@ int match_name(char *name,int scope,int exact)
                     break;
                }
           case 0:
+#ifdef GCWINNT
+               if (!(othusp->flags&INVISB) && othusp->usrcls >= SUPLON && sameto(name,VDP(othusn)->name)) {
+#else
                if (!(othusp->flags&INVISB) && othusp->class >= SUPLON && sameto(name,VDP(othusn)->name)) {
+#endif
                     if (exact && sameas(name,VDP(othusn)->name)) {
                          return(1);
                     }
@@ -190,7 +204,11 @@ int match_name(char *name,int scope,int exact)
      }
      if (count == 1) {
           othusn=last;
+#ifdef GCWINNT
+          othusp=usroff(last);
+#else
           othusp=&user[last];
+#endif
           othuap=uacoff(othusn);
      }
      return(count);
@@ -256,7 +274,7 @@ void delete_account(char *userid)
 }
 
 /* The editor is done with the text of a new room. */
-int new_room_edited(int quit)
+LC_INT new_room_edited(LC_INT quit)
 {
      usrptr->state=chrstt;
      if (quit != 256) {
@@ -268,7 +286,7 @@ int new_room_edited(int quit)
 }
 
 /* Finish the monster editor. */
-int monster_edited(int quit)
+LC_INT monster_edited(LC_INT quit)
 {
      setbtv(gamebb);
      acqbtv(&monster,spr("M%3s%5s",spr("%d",MONV->class),spr("%d",MONV->number)),0);
@@ -285,7 +303,7 @@ int monster_edited(int quit)
 }
 
 /* Finish the item editor. */
-int item_edited(int quit)
+LC_INT item_edited(LC_INT quit)
 {
      setbtv(gamebb);
      setmbk(gamemb);
